@@ -276,6 +276,7 @@ amity
 ammo
 amnion
 amok
+among
 amour
 amours
 amp
@@ -406,6 +407,7 @@ arks
 arm
 armed
 armies
+arming
 armor
 armory
 armpit
@@ -668,6 +670,7 @@ barest
 barge
 barged
 barges
+baring
 barley
 barmen
 barmy
@@ -684,6 +687,8 @@ barre
 barred
 barren
 barres
+barrio
+barroom
 barrow
 bars
 barter
@@ -1067,8 +1072,10 @@ boobs
 booby
 boodle
 boogie
+booing
 book
 boom
+booming
 boon
 boor
 boors
@@ -1087,9 +1094,11 @@ bored
 borer
 borers
 bores
+boring
 born
 borne
 boron
+borrow
 boss
 bosses
 bossy
@@ -3672,6 +3681,7 @@ goulash
 gourd
 gourde
 gout
+gown
 grab
 grace
 grad
@@ -5303,6 +5313,7 @@ mining
 minion
 minis
 mink
+minor
 mint
 minted
 minter
@@ -5314,6 +5325,7 @@ mirages
 mire
 mired
 mires
+mirror
 miry
 miser
 misers
@@ -5390,6 +5402,7 @@ moon
 moonless
 moons
 moor
+mooring
 moors
 moos
 moose
@@ -5404,7 +5417,9 @@ more
 morel
 mores
 morn
+moron
 morose
+morrow
 mortar
 mosaic
 mosey
@@ -5439,6 +5454,7 @@ moves
 movie
 movies
 mow
+mowing
 mown
 mows
 moxie
@@ -7213,12 +7229,14 @@ roads
 roam
 roamer
 roamers
+roaming
 roams
 roan
 roans
 roar
 roared
 roarer
+roaring
 roars
 roast
 roaster
@@ -7256,6 +7274,7 @@ roles
 roll
 rolled
 rolls
+roman
 romp
 romper
 romps
@@ -7266,6 +7285,7 @@ roofs
 rook
 room
 roomier
+rooming
 roommate
 roommates
 rooms
@@ -7332,6 +7352,7 @@ row
 rowan
 rowed
 rower
+rowing
 rows
 royal
 rub
@@ -9903,6 +9924,7 @@ warp
 warps
 warred
 warren
+warrior
 wars
 wart
 wary
@@ -10121,6 +10143,7 @@ wooed
 wooer
 wooers
 woof
+wooing
 wool
 woolen
 woolies
@@ -10132,6 +10155,7 @@ work
 worker
 world
 worm
+worming
 worn
 worry
 worse
@@ -10155,6 +10179,7 @@ wreckage
 wren
 wrens
 wrest
+wring
 wrinkle
 wrist
 wrists
@@ -10164,6 +10189,7 @@ writer
 writers
 writes
 writs
+wrong
 wrote
 wry
 wurst
