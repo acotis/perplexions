@@ -12368,6 +12368,7 @@ crispy
 crisscross
 crisscrossed
 crisscrossing
+crit
 criteria
 criterion
 criterions
@@ -12386,6 +12387,7 @@ critique
 critiqued
 critiques
 critiquing
+crits
 critter
 critters
 croak
