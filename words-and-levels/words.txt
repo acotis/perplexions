@@ -38171,6 +38171,7 @@ penman
 penmanship
 pennant
 pennants
+penne
 penned
 pennies
 penniless
