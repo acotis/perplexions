@@ -191,8 +191,10 @@ akin
 alarm
 alas
 alb
+albino
 albs
 alder
+alders
 ale
 alehouse
 alert
@@ -280,6 +282,7 @@ among
 amour
 amours
 amp
+ample
 amps
 amuck
 an
@@ -307,6 +310,8 @@ angostura
 angry
 angst
 ani
+animal
+animals
 anime
 animist
 anion
@@ -359,6 +364,7 @@ apes
 apex
 aphid
 apian
+apices
 apish
 apl
 app
@@ -463,6 +469,7 @@ asses
 asset
 asshole
 assign
+assigns
 assist
 assists
 associate
@@ -503,6 +510,7 @@ attends
 attest
 attesting
 attests
+attic
 attire
 attract
 auburn
@@ -603,6 +611,7 @@ baits
 baize
 bake
 baker
+bakery
 bald
 baldness
 bale
@@ -671,6 +680,7 @@ barge
 barged
 barges
 baring
+bark
 barley
 barmen
 barmy
@@ -860,10 +870,12 @@ beret
 berets
 berg
 bergs
+berk
 berm
 berry
 berth
 berths
+beryl
 beset
 besets
 beside
@@ -887,6 +899,7 @@ biases
 bib
 bibs
 bid
+biddable
 bide
 bides
 bidet
@@ -984,6 +997,7 @@ blisters
 bloat
 bloated
 bloc
+block
 blog
 blogs
 bloke
@@ -1029,6 +1043,7 @@ boats
 bob
 bobby
 bobs
+bock
 bod
 bode
 bods
@@ -1062,6 +1077,7 @@ boney
 bong
 bongo
 boning
+bonk
 bonnie
 bonus
 bonuses
@@ -1074,9 +1090,11 @@ boodle
 boogie
 booing
 book
+books
 boom
 booming
 boon
+boons
 boor
 boors
 boos
@@ -1132,6 +1150,7 @@ braids
 brain
 brainy
 braise
+brake
 bran
 brand
 brandies
@@ -1230,6 +1249,7 @@ bulks
 bull
 bulling
 bulls
+bully
 bum
 bums
 bun
@@ -1249,6 +1269,7 @@ burgled
 burial
 buried
 buries
+burka
 burl
 burled
 burls
@@ -1324,6 +1345,7 @@ cad
 cadet
 cadets
 cadre
+cadres
 cads
 cafe
 cafes
@@ -1334,6 +1356,7 @@ cake
 caked
 cakes
 calamity
+caldera
 calf
 calico
 calk
@@ -1381,8 +1404,10 @@ canto
 cantor
 cantos
 cap
+capable
 cape
 caped
+capes
 capitol
 capitols
 capo
@@ -1421,8 +1446,10 @@ carrots
 carry
 cars
 cart
+carted
 cartel
 carter
+carting
 carton
 cartoon
 carts
@@ -1512,9 +1539,11 @@ chaos
 chap
 char
 chard
+charm
 chars
 chart
 charter
+charting
 charts
 chase
 chaser
@@ -1525,6 +1554,7 @@ chaste
 chat
 chatline
 chats
+chatting
 cheat
 cheats
 check
@@ -1547,6 +1577,7 @@ chide
 chief
 child
 chile
+chimp
 chin
 chine
 chip
@@ -1556,6 +1587,7 @@ chisel
 chit
 chits
 choc
+chocs
 choir
 choler
 chop
@@ -1685,6 +1717,7 @@ cluster
 clutch
 clutched
 clutter
+coach
 coal
 coals
 coarse
@@ -1866,6 +1899,7 @@ cot
 cote
 cotes
 cots
+cotter
 could
 counsel
 count
@@ -1900,6 +1934,7 @@ crackled
 crackly
 cradle
 cradled
+cradles
 craft
 crafts
 crafty
@@ -1922,6 +1957,7 @@ crate
 crater
 craters
 crates
+crating
 craw
 crawl
 crawled
@@ -1936,6 +1972,7 @@ creases
 create
 created
 creates
+creating
 creator
 creators
 cred
@@ -1956,6 +1993,7 @@ crept
 crest
 crested
 crests
+cretin
 crew
 crews
 crib
@@ -2099,6 +2137,7 @@ dag
 dags
 dairies
 dais
+daisy
 dale
 dales
 dam
@@ -2519,6 +2558,7 @@ drain
 drake
 dram
 drama
+drams
 drank
 drat
 draw
@@ -2736,6 +2776,7 @@ elbow
 elbows
 eld
 elder
+elders
 eldest
 elect
 election
@@ -3318,12 +3359,14 @@ fray
 frays
 free
 freed
+freeing
 freer
 frees
 freest
 fret
 fretful
 frets
+fretting
 friar
 friars
 fried
@@ -3589,6 +3632,7 @@ globs
 glom
 gloms
 gloom
+gloomy
 glop
 glories
 glory
@@ -3673,6 +3717,7 @@ gorp
 gorse
 gory
 gosh
+gossamer
 got
 goth
 goths
@@ -3824,6 +3869,7 @@ guts
 guy
 guys
 gym
+gyms
 gyro
 ha
 habit
@@ -3894,6 +3940,7 @@ hare
 harem
 hares
 hark
+harm
 harp
 harrow
 harrows
@@ -4063,6 +4110,7 @@ hit
 hitch
 hitched
 hits
+hitter
 hm
 hoard
 hoarder
@@ -4145,6 +4193,7 @@ hotel
 hotels
 hotly
 hots
+hotter
 hour
 hours
 house
@@ -4300,6 +4349,7 @@ inn
 innate
 inner
 inning
+innings
 innit
 inns
 input
@@ -4332,6 +4382,7 @@ integers
 integrate
 intend
 inter
+interact
 inters
 into
 intoning
@@ -4483,6 +4534,7 @@ kneel
 kneels
 knees
 knew
+knob
 knock
 knocking
 knocks
@@ -4553,6 +4605,7 @@ lament
 lamer
 lames
 lamest
+lamina
 lamp
 lamps
 lams
@@ -4575,6 +4628,7 @@ lank
 lanolin
 lap
 lapdog
+lapel
 lapin
 laps
 laptop
@@ -4703,6 +4757,7 @@ lees
 left
 lefty
 leg
+legacy
 legal
 legally
 legals
@@ -5083,6 +5138,7 @@ manga
 mange
 manger
 mango
+mangos
 mangy
 manhunt
 mania
@@ -5113,10 +5169,12 @@ manures
 manuring
 many
 map
+maple
 mapped
 maps
 mar
 march
+marches
 mare
 mares
 maria
@@ -5195,6 +5253,7 @@ meandered
 meaner
 meanest
 meaning
+meanings
 means
 meant
 meany
@@ -5202,7 +5261,9 @@ meat
 meats
 meaty
 mecca
+mecha
 med
+medal
 medic
 medium
 meed
@@ -5297,6 +5358,7 @@ miler
 miles
 militia
 milk
+milks
 milky
 mill
 mills
@@ -5330,6 +5392,7 @@ mire
 mired
 mires
 mirror
+mirth
 miry
 miser
 misers
@@ -5673,6 +5736,7 @@ noms
 non
 nonce
 none
+nonstop
 noodle
 noodles
 nook
@@ -5864,6 +5928,7 @@ open
 openly
 opens
 opera
+opium
 ops
 opt
 opted
@@ -5972,6 +6037,8 @@ oysters
 pa
 pace
 paced
+pacer
+pacers
 paces
 pack
 package
@@ -5981,6 +6048,9 @@ pact
 pacts
 pacy
 pad
+paddle
+paddock
+padlock
 padre
 pads
 paean
@@ -5999,6 +6069,7 @@ paint
 painted
 paints
 pair
+paired
 pairs
 pal
 palace
@@ -6045,7 +6116,9 @@ par
 para
 paras
 parch
+parches
 pare
+pared
 parent
 parents
 parer
@@ -6060,10 +6133,14 @@ parrot
 parry
 pars
 parse
+parsec
+parsed
 parser
 parses
 parsing
 part
+partake
+parted
 parts
 pas
 pascal
@@ -6129,6 +6206,7 @@ pectic
 pectin
 pedal
 pedicure
+pedlar
 pee
 peed
 peek
@@ -6534,6 +6612,7 @@ prewar
 prey
 preys
 price
+priced
 prices
 prick
 pride
@@ -6871,7 +6950,10 @@ rears
 reason
 reasoned
 reasoner
+reasoning
 reasons
+reassign
+reassigns
 rebag
 rebate
 rebated
@@ -6886,6 +6968,7 @@ rec
 recall
 recalls
 recant
+recap
 recast
 recasts
 recent
@@ -6980,6 +7063,7 @@ rely
 rem
 remade
 remain
+remains
 remand
 remap
 remiss
@@ -7018,6 +7102,7 @@ repel
 repels
 repent
 repents
+reply
 report
 reports
 repose
@@ -7053,6 +7138,7 @@ resets
 resetting
 reside
 resign
+resigns
 resin
 resins
 resist
@@ -7149,6 +7235,7 @@ rices
 rich
 richer
 riches
+richest
 rick
 rid
 ridden
@@ -7212,6 +7299,7 @@ ripen
 ripens
 riper
 ripest
+riposte
 rips
 rise
 risen
@@ -7606,6 +7694,7 @@ scats
 scene
 scenery
 scent
+schema
 schmo
 school
 schools
@@ -7633,6 +7722,7 @@ scram
 scramble
 scrambled
 scrap
+scrapie
 scream
 screamer
 scree
@@ -7682,6 +7772,7 @@ seas
 seaside
 season
 seasonal
+seasons
 seat
 seated
 seating
@@ -7830,6 +7921,7 @@ shamed
 shams
 shant
 sharable
+shard
 share
 sharer
 shark
@@ -7861,6 +7953,7 @@ shewn
 shied
 shier
 shies
+shim
 shin
 shine
 shiner
@@ -7899,6 +7992,7 @@ shown
 shows
 shred
 shrill
+shrimp
 shrine
 shrub
 shtick
@@ -7956,6 +8050,8 @@ simile
 simmer
 simony
 simper
+simple
+simpler
 sims
 sin
 since
@@ -7973,6 +8069,7 @@ single
 sings
 sink
 sinks
+sinning
 sins
 sinus
 sip
@@ -8020,6 +8117,7 @@ skews
 ski
 skied
 skiing
+skim
 skin
 skins
 skint
@@ -8835,6 +8933,7 @@ taboo
 taboos
 tabor
 tabs
+tacit
 tack
 tacks
 taco
@@ -9036,6 +9135,7 @@ temp
 temper
 tempers
 tempi
+temple
 tempo
 tempos
 temps
@@ -9152,6 +9252,7 @@ thrashed
 thread
 threads
 threat
+threaten
 threats
 three
 thresh
@@ -9404,6 +9505,7 @@ toxins
 toy
 toys
 trace
+traced
 tracer
 tracers
 traces
@@ -9429,6 +9531,8 @@ traitor
 traitors
 traits
 tram
+trample
+trampled
 trams
 trance
 trances
@@ -9475,6 +9579,7 @@ triage
 trial
 trialing
 trials
+trice
 trick
 tried
 trier
@@ -9491,6 +9596,7 @@ trios
 trip
 tripe
 triple
+tripled
 triples
 trips
 trite
@@ -9700,6 +9806,7 @@ unwise
 unwrap
 unwraps
 up
+upbeat
 upend
 upgrade
 upland
