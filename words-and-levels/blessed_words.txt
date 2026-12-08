@@ -4090,6 +4090,7 @@ hike
 hilt
 him
 hind
+hinder
 hinge
 hinges
 hint
@@ -4278,6 +4279,8 @@ igloos
 ignite
 ignites
 ignition
+ignore
+ignored
 iguana
 ilea
 ilia
@@ -5367,6 +5370,7 @@ milt
 mime
 mimes
 mind
+minder
 minds
 mine
 miner
@@ -5380,6 +5384,7 @@ minion
 minis
 mink
 minor
+minored
 mint
 minted
 minter
@@ -5427,6 +5432,7 @@ mocks
 mod
 mode
 model
+modem
 modern
 modes
 modest
@@ -6252,6 +6258,7 @@ peril
 perils
 perk
 perm
+perming
 perms
 perp
 perplex
@@ -7276,6 +7283,7 @@ rills
 rim
 rime
 rimes
+rimmed
 rims
 rind
 rinds
