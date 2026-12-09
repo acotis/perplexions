@@ -6251,6 +6251,7 @@ peony
 people
 peopled
 pep
+peppy
 pepsin
 per
 perch
@@ -6727,6 +6728,7 @@ pupae
 pupal
 pupil
 pupils
+puppy
 pups
 pure
 puree
@@ -10100,6 +10102,7 @@ weeks
 weep
 weeper
 weeps
+weepy
 weer
 wees
 weevil
