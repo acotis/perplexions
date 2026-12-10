@@ -358,6 +358,7 @@ anytime
 aorta
 aortas
 apace
+apart
 ape
 aped
 apes
@@ -420,6 +421,7 @@ armpit
 arms
 army
 arose
+arousal
 arouse
 aroused
 arras
@@ -1402,6 +1404,7 @@ cans
 cant
 canto
 cantor
+cantors
 cantos
 cap
 capable
@@ -1435,10 +1438,15 @@ caret
 cargo
 caries
 carnal
+carol
+carols
 caron
 carp
+carpal
 carpi
+carport
 carps
+carpus
 carrel
 carried
 carrot
@@ -1822,6 +1830,9 @@ conman
 cons
 consent
 console
+consort
+consul
+consult
 contempt
 context
 cony
@@ -1879,8 +1890,11 @@ corny
 coroner
 coronet
 coronets
+corpora
+corporal
 corps
 corpse
+corpus
 corral
 corrals
 corrie
@@ -3006,6 +3020,7 @@ faced
 facet
 facets
 fact
+factor
 facts
 fad
 fade
@@ -3047,6 +3062,7 @@ farmed
 farmer
 faro
 farrow
+fart
 fast
 fat
 fatal
@@ -3056,6 +3072,7 @@ fateful
 fates
 fats
 fatso
+fault
 faun
 fawn
 fax
@@ -3251,6 +3268,7 @@ floors
 flop
 flora
 floral
+floras
 floss
 flossing
 flout
@@ -3353,6 +3371,7 @@ frame
 framed
 framer
 franc
+francs
 frat
 fraud
 fray
@@ -6571,6 +6590,7 @@ potentially
 potently
 pots
 pouch
+pouf
 pounce
 pounces
 pound
@@ -6659,6 +6679,7 @@ proctored
 prod
 prods
 prof
+profs
 progress
 prole
 proles
@@ -7695,6 +7716,7 @@ scarab
 scarabs
 scare
 scared
+scarf
 scarier
 scarp
 scars
@@ -8380,6 +8402,7 @@ soothed
 soother
 sooty
 sop
+soprano
 sops
 sorbet
 sore
@@ -9525,6 +9548,7 @@ track
 tracks
 tract
 tractor
+tractors
 tracts
 trad
 trade
@@ -9631,6 +9655,7 @@ trow
 trowel
 trowels
 troy
+truant
 truck
 trucks
 true
@@ -9702,6 +9727,7 @@ turd
 turds
 tureen
 turf
+turfs
 turn
 turned
 turner
@@ -9818,6 +9844,7 @@ unwraps
 up
 upbeat
 upend
+upfront
 upgrade
 upland
 upon
