@@ -937,6 +937,7 @@ bios
 biotin
 biped
 bipeds
+birch
 bird
 birding
 birds
@@ -4105,6 +4106,7 @@ hi
 hid
 hide
 hie
+high
 hike
 hilt
 him
@@ -6470,6 +6472,7 @@ plenum
 plied
 pliers
 plies
+plight
 plod
 plodder
 plods
