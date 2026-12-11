@@ -282,6 +282,7 @@ among
 amour
 amours
 amp
+ampere
 ample
 amps
 amuck
@@ -548,6 +549,7 @@ avow
 aw
 await
 awake
+awaken
 award
 awardee
 awardees
@@ -1677,6 +1679,8 @@ cleft
 clench
 cleric
 clerk
+clew
+clews
 click
 clicked
 client
@@ -1937,6 +1941,9 @@ cowards
 cowed
 cower
 cowl
+cowls
+cows
+cowslip
 coy
 coyote
 coyotes
@@ -2028,6 +2035,7 @@ crisp
 crisped
 crisper
 crispy
+crit
 croak
 croci
 croft
@@ -2278,6 +2286,7 @@ defeats
 defer
 define
 deft
+defy
 degas
 degree
 deicing
@@ -2286,6 +2295,8 @@ deigns
 deism
 deist
 deists
+delete
+delft
 deli
 delis
 dell
@@ -2293,6 +2304,7 @@ dells
 delta
 deltas
 delve
+delver
 demand
 demean
 demister
@@ -2619,6 +2631,7 @@ dropout
 drops
 dross
 drove
+drover
 drown
 drowns
 drub
@@ -2845,6 +2858,7 @@ enablers
 enables
 enact
 enacts
+enby
 encamp
 enclose
 encode
@@ -2976,6 +2990,7 @@ even
 evens
 event
 ever
+every
 eves
 evil
 ew
@@ -3092,9 +3107,11 @@ fed
 feds
 fee
 feed
+feeder
 feeding
 feeds
 feel
+feeler
 feeling
 feels
 fees
@@ -3109,6 +3126,7 @@ fells
 felon
 felons
 felt
+felted
 felting
 fem
 femur
@@ -3142,6 +3160,8 @@ fettle
 fetus
 feud
 feuding
+fever
+fevered
 few
 fewer
 fewest
@@ -3270,6 +3290,7 @@ flop
 flora
 floral
 floras
+floret
 floss
 flossing
 flout
@@ -3291,6 +3312,7 @@ flutes
 fly
 flyer
 flyers
+flyover
 foal
 foaling
 foals
@@ -3346,6 +3368,7 @@ forefoot
 forego
 fores
 forest
+forever
 form
 fort
 forte
@@ -3541,6 +3564,7 @@ gelt
 gem
 gems
 gen
+gender
 gene
 genera
 general
@@ -4407,6 +4431,8 @@ integrate
 intend
 inter
 interact
+interim
+intermix
 inters
 into
 intoning
@@ -4826,8 +4852,11 @@ levee
 levees
 level
 leveled
+leveler
 levels
 lever
+levered
+levy
 lewd
 lexis
 liable
@@ -4957,6 +4986,7 @@ lodes
 lodestar
 lodge
 loft
+lofted
 lofts
 lofty
 log
@@ -5051,8 +5081,10 @@ lout
 louts
 love
 loved
+lovely
 lover
 loves
+lovey
 low
 lower
 lowers
@@ -5241,6 +5273,7 @@ math
 mating
 matins
 matrimony
+matrix
 matron
 matrons
 mats
@@ -6038,6 +6071,7 @@ ovation
 oven
 ovens
 over
+overfed
 overt
 overture
 ow
@@ -6094,6 +6128,7 @@ pained
 pains
 paint
 painted
+painter
 paints
 pair
 paired
@@ -6288,6 +6323,7 @@ perplexion
 perplexions
 person
 pert
+pertain
 peruse
 perv
 pervs
@@ -6622,8 +6658,10 @@ prawn
 prawns
 pray
 preach
+preemie
 preen
 premise
+premix
 prep
 pres
 present
@@ -6657,6 +6695,7 @@ prig
 prim
 primary
 prime
+primer
 primes
 primp
 prince
@@ -6974,6 +7013,7 @@ reamer
 reamers
 reams
 reap
+reaper
 reaps
 rear
 reared
@@ -7037,10 +7077,13 @@ reed
 reeds
 reedy
 reef
+reefed
+reefer
 reefs
 reek
 reeks
 reel
+reeled
 reels
 reenter
 reeve
@@ -7128,9 +7171,11 @@ renters
 rents
 reopen
 rep
+repaint
 repair
 repay
 repays
+repeat
 repel
 repels
 repent
@@ -7202,6 +7247,7 @@ retailers
 retain
 retains
 retake
+retaken
 retch
 retell
 retells
@@ -7232,12 +7278,16 @@ rev
 revalue
 reveal
 revel
+reveled
 revels
 reverb
 revere
+revered
 revert
+reverted
 revise
 revises
+revolt
 revs
 revue
 revues
@@ -7270,6 +7320,7 @@ richer
 riches
 richest
 rick
+ricks
 rid
 ridden
 riddle
@@ -7478,6 +7529,8 @@ routes
 routine
 routs
 rove
+roved
+rover
 row
 rowan
 rowed
@@ -8042,6 +8095,8 @@ sib
 sibs
 sic
 sick
+sicken
+sickle
 side
 sidebar
 sided
@@ -8067,6 +8122,7 @@ sign
 signer
 signet
 signs
+sike
 silence
 silent
 silk
@@ -8158,6 +8214,7 @@ skins
 skint
 skip
 skips
+skit
 sky
 slab
 slabs
@@ -8860,6 +8917,7 @@ sumps
 sums
 sun
 sunday
+sunder
 sundry
 sunflower
 sung
@@ -9018,6 +9076,7 @@ tames
 taming
 tamp
 tamped
+tamper
 tampon
 tampons
 tamps
@@ -9319,6 +9378,8 @@ tick
 ticked
 ticket
 tickets
+tickle
+tickles
 ticks
 tics
 tidal
@@ -9533,12 +9594,14 @@ towel
 towels
 tower
 towers
+towline
 town
 towns
 tows
 toxin
 toxins
 toy
+toyed
 toys
 trace
 traced
@@ -9654,6 +9717,7 @@ trots
 troupe
 trout
 trouts
+trove
 trow
 trowel
 trowels
@@ -9802,6 +9866,7 @@ uncle
 unclear
 uncles
 under
+underage
 undid
 undies
 undo
@@ -9926,6 +9991,7 @@ vat
 vats
 veal
 veer
+veered
 veers
 veg
 veggie
@@ -9937,6 +10003,7 @@ veins
 vela
 velar
 veld
+veldt
 venal
 vend
 vent
@@ -9956,6 +10023,7 @@ vested
 vests
 vet
 veto
+vetoed
 vets
 vex
 via
@@ -9993,8 +10061,11 @@ voided
 voile
 vol
 vole
+volt
 vomit
 vote
+voted
+voter
 votes
 vow
 vowing
@@ -10285,6 +10356,8 @@ woe
 woeful
 woes
 wok
+woke
+woken
 wolf
 wolfish
 wolfs
