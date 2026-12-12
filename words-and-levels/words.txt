@@ -2581,6 +2581,9 @@ areas
 arena
 arenas
 arent
+areola
+areolae
+areolas
 ares
 argent
 arginine
