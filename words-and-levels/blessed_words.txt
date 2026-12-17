@@ -358,6 +358,7 @@ any
 anytime
 aorta
 aortas
+aortic
 apace
 apart
 ape
@@ -2257,6 +2258,7 @@ debuts
 decaf
 decal
 decamp
+decant
 decay
 decent
 deck
@@ -2370,6 +2372,7 @@ detest
 detests
 detour
 detours
+detox
 deuce
 dev
 devil
@@ -2770,6 +2773,7 @@ edgier
 edict
 edit
 edited
+editor
 edits
 eek
 eel
@@ -4310,6 +4314,7 @@ idea
 ideal
 ideas
 ides
+idiot
 idle
 idled
 idler
@@ -4359,6 +4364,8 @@ incense
 incest
 inch
 inches
+incite
+incited
 include
 incur
 incurs
@@ -6899,6 +6906,7 @@ rail
 railed
 rails
 rain
+rained
 rains
 rainy
 raise
@@ -6921,6 +6929,7 @@ ramp
 rams
 ran
 ranch
+rancid
 rancor
 rand
 ranee
@@ -9124,6 +9133,7 @@ tarp
 tarpon
 tarps
 tarred
+tarried
 tarring
 tarry
 tars
@@ -9598,6 +9608,7 @@ towline
 town
 towns
 tows
+toxic
 toxin
 toxins
 toy
