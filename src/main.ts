@@ -1,6 +1,6 @@
 import './style.css';
 import { loadWords } from './words';
-import { loadLevel, levelFileExists, formatDate, applyGravity } from './level';
+import { loadLevel, levelFileExists, forgetLevelExists, formatDate, applyGravity } from './level';
 import { randomLevelColor, toDarkLevelColor, luma, computeLayout, tileAtPixel, tilePixelX, tilePixelY, render, drawSplash, drawHashEmojis, setPitch, TILE_SIZE, GAP } from './render';
 import type { Tile, ParsedLevel } from './level';
 import type { GridLayout, Color, SplashState } from './render';
@@ -9,6 +9,8 @@ import { setupHowtoTutorial } from './tutorial';
 import { hashString } from './hash';
 import { importTransfer, STORAGE_PREFIX, SETTINGS_PREFIX } from './transfer';
 import { SPLASH_DURATION_MS, splashMaxRadius, splashRadius } from './splash';
+import { generateDraft, blessWord, rejectWord, confirmDraft, renderReviewList } from './draft';
+import type { Draft, ReviewEntry } from './draft';
 
 // Absorb any localStorage handed over from the old fire.casa origin (see
 // transfer.ts) before any settings or level records are read below.
@@ -22,6 +24,12 @@ const DEV_SALT = '0a437c5ffac39f35596e10a60cce58e2';
 const DEV_HASH = '2762dbfb59481f01afc3931051f9c3bef04627504c15d8aaa34091bdfc1bbb50';
 
 let devMode = false;
+
+// The level-drafting tools need the dev server's /__dev/ endpoints, so they
+// only switch on under `npm run dev`; on the deployed site they never appear.
+function draftToolsEnabled(): boolean {
+  return import.meta.env.DEV && devMode;
+}
 
 async function checkDevPassword(password: string): Promise<boolean> {
   if (!DEV_SALT || !DEV_HASH) return false;
@@ -172,6 +180,16 @@ let rightChevronHit: { x: number; y: number; w: number; h: number } | null = nul
 let undoIconHit: { x: number; y: number; w: number; h: number } | null = null;
 let hasPrevLevel = false;
 let hasNextLevel = false;
+// Whether checkNextLevel has settled, so "+ Generate new" doesn't flash up
+// while we're still finding out if a next level exists.
+let nextLevelChecked = false;
+// When set, the right-hand nav control reads "+ Generate new" and makes a
+// draft level instead of navigating (dev drafting tools only).
+let rightNavGenerates = false;
+// The one draft level in progress, if any. It lives only in memory and sits
+// on the day after the last official level.
+let draft: Draft | null = null;
+let generating = false;
 // Center of the last tile of the last word committed; the splash in
 // completeLevel originates here rather than at the cursor.
 let lastWordEndX = 0;
@@ -507,10 +525,98 @@ howtoOverlay.addEventListener('click', () => {
   }, { once: true });
 });
 
+// --- level drafting (dev only) ---
+
+const reviewBtn = document.getElementById('review-btn') as HTMLButtonElement;
+const reviewCard = document.getElementById('review-card')!;
+const reviewSolutionList = document.getElementById('review-solution')!;
+const reviewOthersList = document.getElementById('review-others')!;
+const reviewOthersCount = document.getElementById('review-others-count')!;
+const confirmDraftBtn = document.getElementById('confirm-draft') as HTMLButtonElement;
+const reviewOverlay = document.createElement('div');
+reviewOverlay.id = 'review-overlay';
+document.body.appendChild(reviewOverlay);
+
+// Set while the review dialog stands in for the end card after a draft is
+// cleared: the end card follows once the dialog is closed.
+let endCardAfterReview = false;
+
+function renderReview() {
+  if (!draft) return;
+  renderReviewList(reviewSolutionList, draft.solution, decideWord, 'No solution words.');
+  renderReviewList(reviewOthersList, draft.others, decideWord, 'Nothing else to review.');
+  const pending = draft.others.filter(e => e.status === 'pending').length;
+  reviewOthersCount.textContent = `(${pending} of ${draft.others.length} pending)`;
+}
+
+function decideWord(entry: ReviewEntry, status: 'blessed' | 'rejected') {
+  const owner = draft;
+  (status === 'blessed' ? blessWord : rejectWord)(entry.word).then(() => {
+    entry.status = status;
+    if (status === 'rejected') {
+      // Unplayable from now on, this session included.
+      words.delete(entry.word);
+      if (owner?.solution.includes(entry)) owner.solutionRejected = true;
+    }
+    if (owner === draft) renderReview();
+    redraw();
+  }).catch(e => showToast(`Couldn't ${status === 'blessed' ? 'bless' : 'reject'} "${entry.word}": ${e.message}`));
+}
+
+function openReview() {
+  renderReview();
+  reviewCard.hidden = false;
+  showOverlay(reviewOverlay);
+}
+
+function closeReview() {
+  hideOverlay(reviewOverlay);
+  reviewCard.hidden = true;
+}
+
+reviewOverlay.addEventListener('click', () => {
+  closeReview();
+  if (endCardAfterReview) { endCardAfterReview = false; showEndCard(); }
+});
+
+reviewBtn.addEventListener('click', openReview);
+
+// Takes over from the end card's reveal when a draft is cleared: the review
+// dialog comes first, then the end card once it's closed.
+function revealDraftReview() {
+  endCardTimer = null;
+  inputShield.style.display = 'none';
+  endCardAfterReview = true;
+  openReview();
+}
+
+function pushLevelUrl(date: Date) {
+  const params = new URLSearchParams();
+  params.set('date', formatDate(date));
+  if (devPasswordParam) params.set('dev-password', devPasswordParam);
+  window.history.pushState(null, '', `/puzzle/?${params}`);
+}
+
+confirmDraftBtn.addEventListener('click', () => {
+  const d = draft;
+  if (!d || !isDraft) return;
+  confirmDraftBtn.disabled = true;
+  confirmDraft(d).then(() => {
+    draft = null;
+    forgetLevelExists(d.date);
+    startLevel({ ...d.parsed, draft: false }, d.date);
+    pushLevelUrl(d.date);
+  }).catch(e => {
+    showToast(`Couldn't make the level official: ${e.message}`);
+  }).finally(() => {
+    confirmDraftBtn.disabled = false;
+  });
+});
+
 // Escape dismisses whichever card is shown, as if its overlay were clicked.
 window.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  for (const overlay of [creditsOverlay, settingsOverlay, howtoOverlay, endCardOverlay]) {
+  for (const overlay of [creditsOverlay, settingsOverlay, howtoOverlay, reviewOverlay, endCardOverlay]) {
     if (isOverlayVisible(overlay)) { overlay.click(); break; }
   }
 });
@@ -521,6 +627,7 @@ const cardCloseTargets: [HTMLElement, HTMLElement][] = [
   [settingsCard, settingsOverlay],
   [howtoCard, howtoOverlay],
   [endCard, endCardOverlay],
+  [reviewCard, reviewOverlay],
 ];
 for (const [card, overlay] of cardCloseTargets) {
   card.querySelector('.card-close')!.addEventListener('click', () => overlay.click());
@@ -552,7 +659,7 @@ function buildEmojiHash(): string[] {
 function showEndCard() {
   // The clear was persisted in completeLevel; reflect it in the on-board
   // "cleared on" sub-label now, so its timing matches the card's appearance.
-  if (currentLevelDate && !isExperimental) {
+  if (currentLevelDate && !isDraft) {
     clearedOnStr = clearedOnLabelFor(getLevelRecord(currentLevelDate));
   }
   solutionHashEmojis.textContent = buildEmojiHash().join('');
@@ -576,6 +683,7 @@ function hideEndCard() {
   // cancel the pending reveal so it can't fire on the newly-loaded level, and
   // make sure the shield doesn't stay up blocking input.
   if (endCardTimer !== null) { clearTimeout(endCardTimer); endCardTimer = null; }
+  endCardAfterReview = false;
   inputShield.style.display = 'none';
   copyBtn.style.width = '';
   copyBtn.style.backgroundColor = '';
@@ -612,34 +720,67 @@ function checkPrevLevel() {
   hasPrevLevel = false;
   if (!currentLevelDate) return;
   const prev = new Date(currentLevelDate.getTime() - 86400000);
-  levelFileExists(prev, devMode).then(exists => {
+  levelFileExists(prev).then(exists => {
     hasPrevLevel = exists;
     if (levelNumCols) redraw();
-    if (exists) levelFileExists(new Date(prev.getTime() - 86400000), devMode);
+    if (exists) levelFileExists(new Date(prev.getTime() - 86400000));
   });
+}
+
+function isDraftDate(date: Date): boolean {
+  return !!draft && formatDate(draft.date) === formatDate(date);
 }
 
 function checkNextLevel() {
   hasNextLevel = false;
+  nextLevelChecked = false;
   if (!currentLevelDate) return;
+  // A draft has nothing after it; from there the nav offers a re-roll.
+  if (isDraft) { nextLevelChecked = true; return; }
   const next = new Date(currentLevelDate.getTime() + 86400000);
-  if (!devMode && next.getTime() > effectiveToday.getTime()) return;
-  levelFileExists(next, devMode).then(exists => {
+  if (!devMode && next.getTime() > effectiveToday.getTime()) { nextLevelChecked = true; return; }
+  if (isDraftDate(next)) { hasNextLevel = true; nextLevelChecked = true; return; }
+  const checkingFor = currentLevelDate;
+  levelFileExists(next).then(exists => {
+    if (currentLevelDate !== checkingFor) return;
     hasNextLevel = exists;
+    nextLevelChecked = true;
     if (levelNumCols) redraw();
-    if (exists) levelFileExists(new Date(next.getTime() + 86400000), devMode);
+    if (exists) levelFileExists(new Date(next.getTime() + 86400000));
   });
+}
+
+// Generate a draft level and show it. From the last official level this
+// creates the draft on the next day; from a draft it replaces that draft.
+function generateDraftLevel() {
+  if (generating || !currentLevelDate) return;
+  const date = isDraft ? currentLevelDate : new Date(currentLevelDate.getTime() + 86400000);
+  generating = true;
+  redraw();
+  generateDraft(date).then(d => {
+    draft = d;
+    startLevel(d.parsed, d.date);
+  }).catch(e => {
+    showToast(`Couldn't generate a level: ${e.message}`);
+  }).finally(() => {
+    generating = false;
+    redraw();
+  });
+}
+
+function onRightNav() {
+  if (rightNavGenerates) generateDraftLevel();
+  else navigateByDays(1);
 }
 
 function navigateByDays(delta: number) {
   const base = currentLevelDate ?? today;
   const date = new Date(base.getTime() + delta * 86400000);
+  // The draft isn't served by anything, so it gets no URL of its own.
+  if (draft && isDraftDate(date)) { startLevel(draft.parsed, draft.date); return; }
   loadLevel(date, devMode).then(parsed => {
     startLevel(parsed, date);
-    const params = new URLSearchParams();
-    params.set('date', formatDate(date));
-    if (devPasswordParam) params.set('dev-password', devPasswordParam);
-    window.history.pushState(null, '', `/puzzle/?${params}`);
+    pushLevelUrl(date);
   }).catch(() => {
     if (delta < 0) hasPrevLevel = false;
     if (delta > 0) hasNextLevel = false;
@@ -703,7 +844,7 @@ canvas.addEventListener('mousedown', e => {
   cursorX = e.clientX - rect.left;
   cursorY = e.clientY - rect.top;
   if (leftChevronHit && hitTest(leftChevronHit, cursorX, cursorY)) { navigateByDays(-1); return; }
-  if (rightChevronHit && hitTest(rightChevronHit, cursorX, cursorY)) { navigateByDays(1); return; }
+  if (rightChevronHit && hitTest(rightChevronHit, cursorX, cursorY)) { onRightNav(); return; }
   if (undoIconHit && hitTest(undoIconHit, cursorX, cursorY)) { undo(); return; }
   if (animating || levelComplete || !layout) return;
   const hit = tileAtPixel(tiles, cursorX, cursorY, layout);
@@ -717,7 +858,8 @@ canvas.addEventListener('mousedown', e => {
 // True while any menu/end card is open (its overlay covers the board).
 function anyCardOpen(): boolean {
   return isOverlayVisible(settingsOverlay) || isOverlayVisible(creditsOverlay) ||
-         isOverlayVisible(howtoOverlay) || isOverlayVisible(endCardOverlay);
+         isOverlayVisible(howtoOverlay) || isOverlayVisible(endCardOverlay) ||
+         isOverlayVisible(reviewOverlay);
 }
 
 window.addEventListener('mousemove', e => {
@@ -784,7 +926,7 @@ canvas.addEventListener('touchstart', e => {
   cursorX = touch.clientX - rect.left;
   cursorY = touch.clientY - rect.top;
   if (leftChevronHit && hitTest(leftChevronHit, cursorX, cursorY)) { navigateByDays(-1); return; }
-  if (rightChevronHit && hitTest(rightChevronHit, cursorX, cursorY)) { navigateByDays(1); return; }
+  if (rightChevronHit && hitTest(rightChevronHit, cursorX, cursorY)) { onRightNav(); return; }
   if (undoIconHit && hitTest(undoIconHit, cursorX, cursorY)) { undo(); return; }
   if (animating || levelComplete || !layout) return;
   const hit = tileAtPixel(tiles, cursorX, cursorY, layout);
@@ -824,8 +966,8 @@ function completeLevel() {
   levelComplete = true;
   // Persist the clear as soon as the level is finished, not when the end card
   // shows, so navigating away during the reveal delay still records it.
-  // Experimental levels are playtesting-only: never persist completion data.
-  if (currentLevelDate && !isExperimental) {
+  // Draft levels are playtesting-only: never persist completion data.
+  if (currentLevelDate && !isDraft) {
     const record = getLevelRecord(currentLevelDate);
     const slug = formatDate(new Date());
     const updates: Partial<LevelRecord> = {};
@@ -834,7 +976,8 @@ function completeLevel() {
     if (Object.keys(updates).length > 0) updateLevelRecord(currentLevelDate, updates);
   }
   inputShield.style.display = 'block';
-  endCardTimer = setTimeout(showEndCard, 2000);
+  // A draft shows its word review first; the end card follows it.
+  endCardTimer = setTimeout(isDraft ? revealDraftReview : showEndCard, 2000);
   addSplash(lastWordEndX, lastWordEndY, SPLASH_DURATION_MS, splashMaxRadius(canvasW, canvasH));
 }
 
@@ -1049,7 +1192,9 @@ function borrowedColorDate(date: Date): Date | null {
 }
 
 let dateStr = '';
-let isExperimental = false;
+let isDraft = false;
+
+const SOLUTION_REJECTED_WARNING = '⚠ An intended-solution word was rejected';
 
 function drawDateLabel() {
   if (!dateStr) return;
@@ -1057,20 +1202,23 @@ function drawDateLabel() {
   const fontSize = Math.min(3 * canvasH / 100, 5 * canvasW / 100);
   const centerY = canvasH * 0.925;
   ctx.save();
-  const label = isExperimental ? 'EXPERIMENTAL LEVEL' : dateStr;
-  ctx.font = `${isExperimental ? 'bold ' : ''}${fontSize}px sans-serif`;
-  ctx.fillStyle = isExperimental ? palette.experimental : palette.dateLabel;
+  const label = isDraft ? 'DRAFT LEVEL' : dateStr;
+  ctx.font = `${isDraft ? 'bold ' : ''}${fontSize}px sans-serif`;
+  ctx.fillStyle = isDraft ? palette.draft : palette.dateLabel;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const dateOffset = clearedOnStr ? fontSize * 1.136025 / 2 : 0;
+  // Drafts never record clears; their sub-label is the rejected-solution
+  // warning, once it applies.
+  const subLabel = isDraft ? (draft?.solutionRejected ? SOLUTION_REJECTED_WARNING : '') : clearedOnStr;
+  const dateOffset = subLabel ? fontSize * 1.136025 / 2 : 0;
   const dateY = centerY - dateOffset;
   ctx.fillText(label, canvasW / 2, dateY);
   const textW = ctx.measureText(label).width;
 
-  if (clearedOnStr) {
-    ctx.font = `${fontSize * 0.675}px sans-serif`;
-    ctx.fillStyle = palette.subLabel;
-    ctx.fillText(clearedOnStr, canvasW / 2, dateY + fontSize * 1.136025);
+  if (subLabel) {
+    ctx.font = `${isDraft ? 'bold ' : ''}${fontSize * 0.675}px sans-serif`;
+    ctx.fillStyle = isDraft ? palette.draft : palette.subLabel;
+    ctx.fillText(subLabel, canvasW / 2, dateY + fontSize * 1.136025);
   }
   const h = fontSize * 0.55;
   const w = fontSize * 0.30;
@@ -1084,6 +1232,7 @@ function drawDateLabel() {
   const pad = fontSize * 1.0;
   const showLeft = hasPrevLevel;
   const showRight = hasNextLevel;
+  rightNavGenerates = !hasNextLevel && nextLevelChecked && draftToolsEnabled();
 
   leftChevronHit = null;
   if (showLeft) {
@@ -1105,6 +1254,15 @@ function drawDateLabel() {
     ctx.lineTo(rx + w, chevronY);
     ctx.lineTo(rx, chevronY + h / 2);
     ctx.stroke();
+  } else if (rightNavGenerates) {
+    const text = generating ? 'Generating…' : '+ Generate new';
+    const rx = canvasW / 2 + textW / 2 + gap * 0.75;
+    ctx.font = `${fontSize * 0.8}px sans-serif`;
+    ctx.fillStyle = palette.chevron;
+    ctx.textAlign = 'left';
+    ctx.fillText(text, rx, dateY);
+    const genW = ctx.measureText(text).width;
+    rightChevronHit = { x: rx - pad / 2, y: dateY - fontSize / 2 - pad / 2, w: genW + pad, h: fontSize + pad };
   }
 
   ctx.restore();
@@ -1115,7 +1273,10 @@ function startLevel(parsed: ParsedLevel, date: Date, forceHardMode?: boolean) {
   currentLevelDate = date;
   hardMode = forceHardMode ?? hardModeCheckbox.checked;
   const { tiles: loadedTiles, numCols, numRows } = parsed;
-  isExperimental = parsed.experimental ?? false;
+  isDraft = parsed.draft ?? false;
+  reviewBtn.hidden = !isDraft;
+  confirmDraftBtn.hidden = !isDraft;
+  if (!reviewCard.hidden) closeReview();
   const month = date.toLocaleString('en-US', { month: 'short' });
   dateStr = `Perplexions — ${date.getFullYear()} ${month} ${date.getDate()}`;
   levelNumCols = numCols;

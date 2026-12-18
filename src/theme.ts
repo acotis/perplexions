@@ -22,7 +22,7 @@ export interface Palette {
   // Date/nav chrome drawn directly on the canvas.
   dateLabel: string;
   subLabel: string;
-  experimental: string;
+  draft: string;
   chevron: string;
   errorText: string;
 }
@@ -39,7 +39,7 @@ export const LIGHT_PALETTE: Palette = {
   floorShadowFalloff: 1,
   dateLabel: '#666',
   subLabel: '#999',
-  experimental: '#cc0000',
+  draft: '#cc0000',
   chevron: '#666',
   errorText: '#888',
 };
@@ -56,7 +56,7 @@ export const DARK_PALETTE: Palette = {
   floorShadowFalloff: 0.75,
   dateLabel: '#95979e',
   subLabel: '#72747a',
-  experimental: '#ff6b6b',
+  draft: '#ff6b6b',
   chevron: '#95979e',
   errorText: '#95979e',
 };

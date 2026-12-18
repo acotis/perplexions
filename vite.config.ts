@@ -1,17 +1,19 @@
 import { defineConfig, type Plugin } from 'vite';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { levelDrafting, isSelfWrite } from './devtools/devPlugin';
 
 const rootDir = fileURLToPath(new URL('./', import.meta.url));
-const devLevelsDir = fileURLToPath(new URL('./dev-levels/', import.meta.url));
 const wordsLevelsDir = fileURLToPath(new URL('./words-and-levels/', import.meta.url));
 
 // Dev-only: re-run the level-splitting script and reload the page whenever a
-// file in words-and-levels/ changes. The script regenerates public/levels/,
-// public/words.txt, and dev-levels/ (the same thing predev does), so source
-// edits show up without restarting the dev server.
+// file in words-and-levels/ changes. The script regenerates public/levels/
+// and public/words.txt (the same thing predev does), so source edits show up
+// without restarting the dev server. Edits made by the level-drafting
+// endpoints are skipped: they keep public/ in step themselves, and a reload
+// would throw away the in-memory draft level (see devtools/devPlugin.ts).
 function watchWordsAndLevels(): Plugin {
   const input = join(wordsLevelsDir, 'levels.txt');
   return {
@@ -20,7 +22,7 @@ function watchWordsAndLevels(): Plugin {
     configureServer(server) {
       let timer: ReturnType<typeof setTimeout> | null = null;
       const regen = (file: string) => {
-        if (!file.startsWith(wordsLevelsDir)) return;
+        if (!file.startsWith(wordsLevelsDir) || isSelfWrite(file)) return;
         if (timer) clearTimeout(timer);
         timer = setTimeout(() => {
           const res = spawnSync('node', ['scripts/split-levels.js', input], { cwd: rootDir, stdio: 'inherit' });
@@ -31,28 +33,6 @@ function watchWordsAndLevels(): Plugin {
       server.watcher.on('change', regen);
       server.watcher.on('add', regen);
       server.watcher.on('unlink', regen);
-    },
-  };
-}
-
-// Dev-only: serve experimental level files at /experimental-levels/<date>.txt.
-// These live in dev-levels/ (outside public/), so they are never part of a
-// production build and the deployed site simply 404s them. The app only
-// requests them once the dev password unlocks dev mode.
-function experimentalLevels(): Plugin {
-  return {
-    name: 'serve-experimental-levels',
-    apply: 'serve',
-    configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const match = req.url?.match(/\/experimental-levels\/(\d{4}-\d{2}-\d{2}\.txt)(?:[?#]|$)/);
-        if (!match) return next();
-        if (req.method !== 'GET' && req.method !== 'HEAD') return next();
-        const file = join(devLevelsDir, match[1]);
-        if (!existsSync(file)) return next();
-        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-        res.end(req.method === 'HEAD' ? undefined : readFileSync(file));
-      });
     },
   };
 }
@@ -84,5 +64,5 @@ export default defineConfig({
   // unknown path), which GitHub Pages doesn't do either. Without this, dev
   // couldn't tell a real route like /puzzle/ from a nonexistent one.
   appType: 'mpa',
-  plugins: [experimentalLevels(), watchWordsAndLevels(), shareRoute()],
+  plugins: [levelDrafting(rootDir), watchWordsAndLevels(), shareRoute()],
 });

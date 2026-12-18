@@ -65,6 +65,23 @@
       <button id="copy-results">Copy results</button>
       <button id="replay">Replay level</button>
       <button id="replay-no-hash">Replay on hard mode</button>
+      <button id="confirm-draft" hidden>Confirm &amp; make official</button>
+    </div>
+    <!-- Dev-only level-drafting tools (see devtools/devPlugin.ts). -->
+    <button id="review-btn" hidden>Review words</button>
+    <div id="review-card" hidden>
+      <button class="card-close" aria-label="Close">×</button>
+      <h1>Word review</h1>
+      <div id="review-columns">
+        <section>
+          <h2>Intended solution</h2>
+          <ol id="review-solution" class="review-list"></ol>
+        </section>
+        <section>
+          <h2>Other words <span id="review-others-count"></span></h2>
+          <ul id="review-others" class="review-list"></ul>
+        </section>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

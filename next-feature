@@ -1,0 +1,40 @@
+
+In this branch, I'd like to streamline the developer experience for creating levels. There are basically four parts to creating a level:
+
+1. Generate the arrangement of tiles.
+2. Automatically verify that it's not possible to play any unpleasant words.
+3. Manually review all words that are possible to play and if any of them are "bullshit", remove them from the dictionary file.
+4. Manually playtest the level to make sure it's actually fun.
+
+Right now, I do this with a series of text editing tasks and script-running.I'd like to put it all into the GUI, on a screen that can only be accessed when the dev password is supplied (look around for this; other stuff is already gated behind it so you don't need to introduce the password mechanic itself).
+
+Here's how it should work: when the dev password is supplied and it is not otherwise possible to navigate forwards in the level list, a forwards button should be drawn anyway that is labeled "+ Generate new". When this is clicked, a level should be generated on-demand and should load like any other level. Below, I'll describe how the UI should assist in level creation.
+
+1. Level generation
+
+To generate a draft level, follow the algorithm used in the ../level-picker project, a Rust program that generates levels. Use the version that is activated when the "--words" flag is passed; you can ignore the execution path it follows when it's not passed. The Rust program depends on a downloadable artifact; download that once and set it up somewhere in this repo where we can re-use it without re-downloading it all the time. That algorithm also has an option to restrict its word choices to those in a custom dictionary file; use words-and-levels/words.txt.
+
+Keep this repo independent of that one and just copy the logic from there to here. I plan to archive that one later.
+
+2. Unpleasant word filtering
+
+Before showing a level to the developer for playtesting, there is filter it must pass: it should not be possible for the user to submit any "unpleasant word" as a proposed move, from any board state reachable by any sequence of legal moves, even outside of hard mode. A word is considered "unpleasant" if it is a slur, a swear, a sexual word (even if it doesn't have lewd connotations, like "penis"), or a word that refers to a highly unpleasant concept (like "rape" or "torture"; let's say that "murder" is okay and anything more unpleasant to think about than murder is a "highly unpleasant concept"). Err on the side of caution when selecting the list of "unpleasant words". It is okay if we reject a few too many levels and have to reroll more often on account of it.
+
+When a level fails this filter, a new one should be generated, with the same number of tiles as the one that failed the check (so that we don't skew the tile count distribution by the fact that larger levels fail more often). Re-roll until you get one that passes.
+
+The filter should take the form of a brute-forcer that tries every possible sequence of moves a player might make, and if an unpleasant word is ever available even as an *attempted* move, the filter fails. Note that this does not require the word to appear in words.txt! To save time, you can memoize previously-seen board states.
+
+Put all the unpleasant words in a file called words-and-levels/unpleasant_words.txt. Use plaintext so I can check the list; we can mask them later.
+
+3. Bullshit review
+
+In the words-and-levels/ folder, there are two dictionary files: words.txt contains all the words found in an initial dictionary file that was slightly too inclusive for my tastes, and blessed_words.txt contains the subset of those words which I have manually judged as "real" words. When playtesting a level draft, display a UI element listing all those words which were ever available as legal moves during the brute-force analysis, which are NOT found in blessed_words.txt. Next to each one, include two buttons: one to bless the word (which adds it to blessed_words.txt) and one to reject the word (which removes it from words.txt; this does not reroll the level draft). The review queue does not need to be cleared for a level to be accepted.
+
+4. Manual playtesting.
+
+The draft level should be displayed and completable like any other level. However, upon completion, the ending dialog should have an extra button, labeled "Confirm & make official". This adds the level to the end of words-and-levels/levels.txt, and should also close the dialog and reset the level. Since the level is now a confirmed level, the extra UI elements should disappear, and we should be back in a state where the level label is a date and the forwards nav button says "+ Generate new".
+
+--
+
+Extra: you don't need to set up a file to hold level drafts. It should only be possible to generate one level draft at a time, and you can just keep it in RAM.
+

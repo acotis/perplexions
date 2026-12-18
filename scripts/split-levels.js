@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, copyFileSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, copyFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -36,8 +36,7 @@ function addDays(days) {
 
 // Writes non-empty chunks as dated level files into `dir`, starting at
 // `startDay`, then deletes any dated file there that falls outside the range we
-// just wrote. Returns the next free day so a later call can continue the
-// sequence.
+// just wrote.
 function writeLevels(chunks, dir, startDay) {
   mkdirSync(dir, { recursive: true });
   let day = startDay;
@@ -47,7 +46,7 @@ function writeLevels(chunks, dir, startDay) {
 
     const filename = addDays(day++) + '.txt';
     writeFileSync(join(dir, filename), lines.join('\n') + '\n');
-    console.log(`Wrote ${dir.endsWith('dev-levels') ? 'dev-levels/' : ''}${filename}`);
+    console.log(`Wrote ${filename}`);
   }
 
   const firstDate = addDays(startDay);
@@ -59,7 +58,6 @@ function writeLevels(chunks, dir, startDay) {
       console.log(`Deleted ${file}`);
     }
   }
-  return day;
 }
 
 const publicDir = join(__dirname, '..', 'public');
@@ -69,13 +67,5 @@ const publicDir = join(__dirname, '..', 'public');
 copyFileSync(join(dirname(inputFile), 'words.txt'), join(publicDir, 'words.txt'));
 console.log('Copied words.txt');
 
-const nextDay = writeLevels(splitChunks(readFileSync(inputFile, 'utf8')), join(publicDir, 'levels'), 0);
+writeLevels(splitChunks(readFileSync(inputFile, 'utf8')), join(publicDir, 'levels'), 0);
 
-// Experimental levels (if present) continue the date sequence right after the
-// last official level, but land OUTSIDE public/ in dev-levels/ so they're never
-// copied into a production build or served by the deployed site. Only the
-// dev-only Vite middleware serves them, gated in-app behind the dev password.
-const experimentalFile = join(dirname(inputFile), 'experimental-levels.txt');
-if (existsSync(experimentalFile)) {
-  writeLevels(splitChunks(readFileSync(experimentalFile, 'utf8')), join(__dirname, '..', 'dev-levels'), nextDay);
-}

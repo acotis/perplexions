@@ -8,9 +8,9 @@ export interface ParsedLevel {
   tiles: Tile[];
   numCols: number;
   numRows: number;
-  // True when the level came from the dev-only experimental store rather than
-  // the published levels/ directory. Drives the "EXPERIMENTAL LEVEL" label.
-  experimental?: boolean;
+  // True for a dev-only draft level, generated on demand and held in memory
+  // until it is confirmed. Drives the "DRAFT LEVEL" label.
+  draft?: boolean;
 }
 
 export function parseLevel(text: string): ParsedLevel {
@@ -57,27 +57,24 @@ function isHtmlFallback(r: Response): boolean {
 
 const existsCache = new Map<string, boolean>();
 
-// In dev mode we also look in the experimental store, which the dev server
-// serves outside public/. Official levels are always tried first.
-function levelUrls(key: string, dev: boolean): string[] {
-  const urls = [import.meta.env.BASE_URL + `levels/${key}.txt`];
-  if (dev) urls.push(import.meta.env.BASE_URL + `experimental-levels/${key}.txt`);
-  return urls;
+function levelUrl(key: string): string {
+  return import.meta.env.BASE_URL + `levels/${key}.txt`;
 }
 
-export async function levelFileExists(date: Date, dev = false): Promise<boolean> {
+// Forget what we know about whether a date's level exists, e.g. after a draft
+// level has just been published there.
+export function forgetLevelExists(date: Date): void {
+  existsCache.delete(formatDate(date));
+}
+
+export async function levelFileExists(date: Date): Promise<boolean> {
   const key = formatDate(date);
   if (existsCache.has(key)) return existsCache.get(key)!;
   try {
-    for (const url of levelUrls(key, dev)) {
-      const r = await fetch(url, { method: 'HEAD' });
-      if (r.ok && !isHtmlFallback(r)) {
-        existsCache.set(key, true);
-        return true;
-      }
-    }
-    existsCache.set(key, false);
-    return false;
+    const r = await fetch(levelUrl(key), { method: 'HEAD' });
+    const exists = r.ok && !isHtmlFallback(r);
+    existsCache.set(key, exists);
+    return exists;
   } catch {
     return false;
   }
@@ -89,14 +86,10 @@ export async function loadLevel(date: Date, force = false): Promise<ParsedLevel>
   const todayNoon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
   if (!force && date.getTime() > todayNoon.getTime()) throw new Error(`Level not found: ${key}`);
 
-  // Index 0 is the official level; index 1 (dev only) is the experimental one.
-  const urls = levelUrls(key, force);
-  for (let i = 0; i < urls.length; i++) {
-    const response = await fetch(urls[i]);
-    if (response.ok && !isHtmlFallback(response)) {
-      existsCache.set(key, true);
-      return { ...parseLevel(await response.text()), experimental: i > 0 };
-    }
+  const response = await fetch(levelUrl(key));
+  if (response.ok && !isHtmlFallback(response)) {
+    existsCache.set(key, true);
+    return parseLevel(await response.text());
   }
   throw new Error(`Level not found: ${key}`);
 }
