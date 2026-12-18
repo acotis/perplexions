@@ -558,7 +558,7 @@ a {
 #review-btn {
   position: fixed;
   bottom: 1rem;
-  right: 1rem;
+  left: 1rem;
   z-index: 10;
   font-family: sans-serif;
   font-size: 0.9rem;
@@ -624,6 +624,10 @@ a {
 }
 
 .review-list {
+  /* Height of a row's content. The word sets it, and the bless/reject
+     buttons and the status tag are sized to exactly fill it, so a row keeps
+     its height when its buttons are swapped for a status tag. */
+  --review-line: calc(1.05rem * 1.3);
   list-style: none;
   overflow-y: auto;
   min-height: 0;
@@ -641,13 +645,16 @@ a {
   flex: 1;
   font-family: monospace;
   font-size: 1.05rem;
+  line-height: var(--review-line);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .review-list button {
+  height: var(--review-line);
   font-size: 0.8rem;
-  padding: 0.25em 0.8em;
+  line-height: 1;
+  padding: 0 0.8em;
   border-radius: 5px;
   border: 1px solid var(--endbtn-border);
   background: var(--endbtn-bg);
@@ -658,6 +665,7 @@ a {
 .review-list button:hover { filter: brightness(0.9125); }
 
 .review-list .review-status {
+  line-height: var(--review-line);
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
