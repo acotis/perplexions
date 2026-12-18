@@ -536,6 +536,7 @@ autos
 avast
 aver
 average
+averred
 avers
 averse
 avert
@@ -2624,6 +2625,7 @@ drills
 drip
 drips
 drive
+driver
 drives
 droll
 drone
@@ -7414,6 +7416,7 @@ rite
 rites
 ritual
 rive
+river
 rives
 rivet
 riveted
@@ -7998,6 +8001,7 @@ setup
 setups
 sever
 severe
+severed
 severer
 sew
 sewage
@@ -10051,6 +10055,8 @@ via
 vial
 vibe
 vicar
+vice
+vices
 video
 vie
 vied
