@@ -1221,6 +1221,8 @@ brothels
 brow
 brown
 brows
+browse
+browser
 brr
 bruin
 bruise
@@ -1568,6 +1570,7 @@ chatline
 chats
 chatting
 cheat
+cheated
 cheats
 check
 cheek
@@ -1584,6 +1587,7 @@ chevron
 chew
 chews
 chi
+chic
 chid
 chide
 chief
@@ -6011,6 +6015,7 @@ orate
 orator
 orators
 orb
+orbit
 orbs
 orc
 orcs
@@ -9690,6 +9695,7 @@ triage
 trial
 trialing
 trials
+tribe
 trice
 trick
 tried
