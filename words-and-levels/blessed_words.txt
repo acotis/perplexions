@@ -486,6 +486,7 @@ astir
 astound
 astounds
 astral
+astronomy
 astute
 at
 ate
@@ -2366,6 +2367,7 @@ despoil
 despot
 despotic
 despots
+destroy
 detach
 detail
 detain
@@ -3100,6 +3102,7 @@ fats
 fatso
 fault
 faun
+fave
 fawn
 fax
 faxed
@@ -3223,6 +3226,8 @@ fins
 fir
 fire
 fired
+fireman
+firer
 fires
 firing
 firm
@@ -3239,6 +3244,8 @@ fit
 fits
 fitter
 fittest
+five
+fiver
 fix
 fixed
 fixer
@@ -3414,6 +3421,7 @@ frays
 free
 freed
 freeing
+freeman
 freer
 frees
 freest
@@ -4076,6 +4084,7 @@ heats
 heave
 heaven
 heaver
+heavier
 heck
 hectic
 hed
@@ -6248,6 +6257,7 @@ pats
 pause
 pausing
 pave
+paved
 paves
 paw
 pawn
@@ -6997,6 +7007,7 @@ rave
 ravel
 raven
 ravens
+raver
 raves
 raw
 rawer
@@ -7416,6 +7427,7 @@ rite
 rites
 ritual
 rive
+riven
 river
 rives
 rivet
@@ -7490,6 +7502,7 @@ rooming
 roommate
 roommates
 rooms
+roomy
 roost
 rooster
 roosters
@@ -8137,6 +8150,7 @@ sift
 sifter
 sifts
 sigh
+sighed
 sighs
 sight
 sign
@@ -8554,6 +8568,7 @@ spends
 spent
 sperm
 spew
+spewed
 spews
 spice
 spices
@@ -9005,6 +9020,7 @@ swelled
 swells
 swept
 swift
+swig
 swill
 swim
 swine
@@ -10045,6 +10061,7 @@ very
 vest
 vestal
 vested
+vestry
 vests
 vet
 veto
@@ -10220,6 +10237,8 @@ webs
 wed
 wedge
 wedges
+wedgie
+wedgies
 weds
 wee
 weed
@@ -10234,6 +10253,8 @@ weepy
 weer
 wees
 weevil
+weigh
+weighed
 weir
 weird
 weirs
@@ -10282,6 +10303,7 @@ whey
 whine
 whines
 whip
+whips
 whir
 whisk
 whisks
@@ -10291,6 +10313,7 @@ whit
 whits
 who
 whod
+whop
 whorl
 whos
 why
@@ -10350,6 +10373,7 @@ wins
 winter
 wintry
 wipe
+wiped
 wiper
 wipers
 wipes
