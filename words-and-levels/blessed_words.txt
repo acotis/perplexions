@@ -1405,6 +1405,7 @@ cane
 caned
 caner
 canes
+cannot
 canoe
 canoes
 canon
@@ -1416,6 +1417,7 @@ canto
 cantor
 cantors
 cantos
+cants
 cap
 capable
 cape
@@ -2589,6 +2591,7 @@ down
 downs
 dox
 drab
+drabs
 draft
 drafts
 drag
@@ -3093,6 +3096,7 @@ fares
 farm
 farmed
 farmer
+farms
 faro
 farrow
 fart
@@ -3394,6 +3398,7 @@ fores
 forest
 forever
 form
+forms
 fort
 forte
 fortes
@@ -3991,6 +3996,9 @@ hands
 handset
 handsets
 hang
+hangar
+hangars
+hanger
 hangout
 hangouts
 hangs
@@ -4004,6 +4012,8 @@ harassed
 harassing
 hard
 harder
+hardhat
+hardhats
 hardier
 hare
 harem
@@ -4531,6 +4541,7 @@ jet
 jets
 jib
 jibe
+jilt
 job
 joist
 josh
@@ -5685,6 +5696,9 @@ named
 names
 nan
 nana
+nanas
+nanna
+nannas
 nans
 nap
 nape
@@ -6708,6 +6722,8 @@ pray
 preach
 preemie
 preen
+prefer
+preferred
 premise
 premix
 prep
@@ -6977,6 +6993,7 @@ ranee
 rang
 range
 ranged
+ranger
 ranges
 rangy
 rani
@@ -7143,6 +7160,7 @@ reeves
 ref
 reface
 refer
+referred
 refill
 refine
 refiner
@@ -7733,6 +7751,7 @@ samba
 same
 samosa
 sampan
+sancta
 sand
 sandal
 sandals
@@ -8327,6 +8346,7 @@ slid
 slide
 slider
 slim
+slime
 slimy
 sling
 slink
@@ -8861,12 +8881,15 @@ strains
 strait
 strand
 strands
+strange
+stranger
 strap
 strat
 strata
 strati
 strats
 stratus
+straw
 stray
 streak
 streaked
@@ -9147,6 +9170,7 @@ tampons
 tamps
 tams
 tan
+tanager
 tang
 tangelo
 tangle
@@ -10224,6 +10248,8 @@ ware
 wares
 warm
 warmed
+warmest
+warms
 warn
 warned
 warns
@@ -10234,6 +10260,7 @@ warren
 warrior
 wars
 wart
+warts
 wary
 was
 wasnt
