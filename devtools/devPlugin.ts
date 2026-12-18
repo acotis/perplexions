@@ -66,9 +66,11 @@ function lines(text: string): string[] {
   return text.split('\n').filter(l => l.trim() !== '');
 }
 
-// Unpleasant words file: one per line, # starts a comment.
+// Unpleasant words file: one base64-encoded word per line (see
+// scripts/unpleasant-words.js), # starts a comment.
 function readUnpleasant(file: string): string[] {
-  return lines(readFileSync(file, 'utf8').replace(/#.*$/gm, '')).map(w => w.trim().toLowerCase());
+  return lines(readFileSync(file, 'utf8').replace(/#.*$/gm, ''))
+    .map(w => Buffer.from(w.trim(), 'base64').toString('utf8').trim().toLowerCase());
 }
 
 export function levelDrafting(rootDir: string): Plugin {
