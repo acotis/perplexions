@@ -9,7 +9,7 @@ import { setupHowtoTutorial } from './tutorial';
 import { hashString } from './hash';
 import { importTransfer, STORAGE_PREFIX, SETTINGS_PREFIX } from './transfer';
 import { SPLASH_DURATION_MS, splashMaxRadius, splashRadius } from './splash';
-import { generateDraft, blessWord, rejectWord, confirmDraft, renderReviewList } from './draft';
+import { generateDraft, loadDraft, draftUrlParams, draftFromUrlParams, blessWord, rejectWord, confirmDraft, renderReviewList } from './draft';
 import type { Draft, ReviewEntry } from './draft';
 
 // Absorb any localStorage handed over from the old fire.casa origin (see
@@ -590,11 +590,35 @@ function revealDraftReview() {
   openReview();
 }
 
-function pushLevelUrl(date: Date) {
+function pushLevelUrl(date: Date, replace = false) {
   const params = new URLSearchParams();
   params.set('date', formatDate(date));
   if (devPasswordParam) params.set('dev-password', devPasswordParam);
+  window.history[replace ? 'replaceState' : 'pushState'](null, '', `/puzzle/?${params}`);
+}
+
+// A draft's URL carries the level itself, so reloading (or going back to)
+// it rebuilds the draft rather than losing it (see draftUrlParams).
+function pushDraftUrl(d: Draft) {
+  const params = new URLSearchParams(draftUrlParams(d));
+  if (devPasswordParam) params.set('dev-password', devPasswordParam);
   window.history.pushState(null, '', `/puzzle/?${params}`);
+}
+
+function showDraft(d: Draft, pushUrl: boolean) {
+  draft = d;
+  startLevel(d.parsed, d.date);
+  if (pushUrl) pushDraftUrl(d);
+  if (d.unpleasant) showToast(`Warning: "${d.unpleasant}" can now be attempted in this draft`);
+}
+
+// Show the draft a URL describes: the one in memory if it matches, else one
+// rebuilt by the dev server. Rejects if the URL holds no draft.
+async function showDraftFromUrl(params: URLSearchParams): Promise<void> {
+  const fromUrl = draftFromUrlParams(params);
+  if (!fromUrl || !draftToolsEnabled()) throw new Error('no draft in URL');
+  if (draft && draft.text === fromUrl.text) { showDraft(draft, false); return; }
+  showDraft(await loadDraft(fromUrl.text, fromUrl.solution), false);
 }
 
 confirmDraftBtn.addEventListener('click', () => {
@@ -605,7 +629,9 @@ confirmDraftBtn.addEventListener('click', () => {
     draft = null;
     forgetLevelExists(d.date);
     startLevel({ ...d.parsed, draft: false }, d.date);
-    pushLevelUrl(d.date);
+    // Replace rather than push: the draft's URL would now rebuild a draft of
+    // a level that is already official.
+    pushLevelUrl(d.date, true);
   }).catch(e => {
     showToast(`Couldn't make the level official: ${e.message}`);
   }).finally(() => {
@@ -750,16 +776,14 @@ function checkNextLevel() {
   });
 }
 
-// Generate a draft level and show it. From the last official level this
-// creates the draft on the next day; from a draft it replaces that draft.
+// Generate a draft level and show it. It replaces any draft already in
+// progress (on a draft, this is how "+ Generate new" re-rolls).
 function generateDraftLevel() {
   if (generating || !currentLevelDate) return;
-  const date = isDraft ? currentLevelDate : new Date(currentLevelDate.getTime() + 86400000);
   generating = true;
   redraw();
-  generateDraft(date).then(d => {
-    draft = d;
-    startLevel(d.parsed, d.date);
+  generateDraft().then(d => {
+    showDraft(d, true);
   }).catch(e => {
     showToast(`Couldn't generate a level: ${e.message}`);
   }).finally(() => {
@@ -776,8 +800,7 @@ function onRightNav() {
 function navigateByDays(delta: number) {
   const base = currentLevelDate ?? today;
   const date = new Date(base.getTime() + delta * 86400000);
-  // The draft isn't served by anything, so it gets no URL of its own.
-  if (draft && isDraftDate(date)) { startLevel(draft.parsed, draft.date); return; }
+  if (draft && isDraftDate(date)) { showDraft(draft, true); return; }
   loadLevel(date, devMode).then(parsed => {
     startLevel(parsed, date);
     pushLevelUrl(date);
@@ -1129,7 +1152,12 @@ window.addEventListener('resize', onResize);
 window.visualViewport?.addEventListener('resize', onResize);
 window.addEventListener('pageshow', e => { if (e.persisted) onResize(); });
 window.addEventListener('popstate', () => {
-  const param = new URLSearchParams(window.location.search).get('date');
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('draft')) {
+    showDraftFromUrl(params).catch(e => showToast(`Couldn't load the draft: ${e.message}`));
+    return;
+  }
+  const param = params.get('date');
   const date = param ? new Date(`${param}T12:00:00`) : effectiveToday;
   loadLevel(date, devMode).then(parsed => startLevel(parsed, date));
 });
@@ -1156,7 +1184,8 @@ if (dateParam !== null && window.location.pathname !== '/puzzle/') {
 // homepage under the wrong path. Send it home (preserving any other params,
 // e.g. dev-password). Matching /puzzle without the trailing slash too costs
 // nothing, though in production GitHub Pages already redirects it to /puzzle/.
-if (dateParam === null && /^\/puzzle\/?$/.test(window.location.pathname)) {
+const draftParam = new URLSearchParams(window.location.search).get('draft');
+if (dateParam === null && draftParam === null && /^\/puzzle\/?$/.test(window.location.pathname)) {
   window.history.replaceState(null, '', `/${window.location.search}`);
 }
 
@@ -1330,6 +1359,23 @@ async function init() {
   if (SPLASH_DEMO) { runSplashDemo(); return; }
   devMode = await devPasswordPromise;
   const wordsPromise = loadWords();
+
+  // A draft URL (dev drafting tools only): rebuild that draft.
+  if (draftParam !== null) {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      words = await wordsPromise;
+      onNextDropSettled = () => setTimeout(maybeShowFirstVisitHowto, 750);
+      await showDraftFromUrl(params);
+      return;
+    } catch {
+      onNextDropSettled = null;
+      const home = new URLSearchParams();
+      if (devPasswordParam) home.set('dev-password', devPasswordParam);
+      window.history.replaceState(null, '', home.size ? `/?${home}` : '/');
+      showToast("Couldn't load the draft level — loaded today's level instead");
+    }
+  }
   const todayNoon = effectiveToday;
   let date = todayNoon;
   let parsed: ParsedLevel | null = null;

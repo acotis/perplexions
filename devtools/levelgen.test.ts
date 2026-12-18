@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildLevel, boardToText } from './reverse';
+import { buildLevel, boardToText, textToBoard } from './reverse';
 import { analyzeLevel, Lexicon } from './bruteforce';
 import { generateDraft } from './generate';
 import { WordPool } from './wordpool';
@@ -59,6 +59,11 @@ describe('boardToText', () => {
   it('renders columns bottom-aligned, top row first, right-trimmed', () => {
     expect(boardToText([['a', 'b'], ['c'], ['d', 'e', 'f']])).toBe('  f\nb e\nacd');
   });
+
+  it('round-trips through textToBoard', () => {
+    const board = [['a', 'b'], ['c'], ['d', 'e', 'f']];
+    expect(textToBoard(boardToText(board))).toEqual(board);
+  });
 });
 
 describe('analyzeLevel', () => {
@@ -116,18 +121,9 @@ describe('generateDraft', () => {
       rerolls += draft.rerolls;
       expect(draft.text.replace(/[ \n]/g, '').length).toBe(draft.solution.join('').length);
       expect(draft.text).not.toContain(forbidden);
-      expect(analyzeLevel(textToColumns(draft.text), lexicon).unpleasant).toBeNull();
+      expect(analyzeLevel(textToBoard(draft.text), lexicon).unpleasant).toBeNull();
     }
     expect(rerolls).toBeGreaterThan(0);
   });
 });
 
-function textToColumns(text: string): string[][] {
-  const lines = text.split('\n');
-  const width = Math.max(...lines.map(l => l.length));
-  const cols: string[][] = Array.from({ length: width }, () => []);
-  for (let row = lines.length - 1; row >= 0; row--) {
-    for (let c = 0; c < lines[row].length; c++) if (lines[row][c] !== ' ') cols[c].push(lines[row][c]);
-  }
-  return cols;
-}

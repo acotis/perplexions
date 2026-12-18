@@ -213,3 +213,16 @@ export function boardToText(columns: Board): string {
   }
   return lines.join('\n');
 }
+
+// The inverse of boardToText.
+export function textToBoard(text: string): Board {
+  const lines = text.split('\n');
+  const width = Math.max(...lines.map(l => l.length));
+  const board: Board = Array.from({ length: width }, () => []);
+  for (let row = lines.length - 1; row >= 0; row--) {
+    for (let c = 0; c < lines[row].length; c++) {
+      if (lines[row][c] !== ' ') board[c].push(lines[row][c]);
+    }
+  }
+  return board;
+}

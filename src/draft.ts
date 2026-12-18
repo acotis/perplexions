@@ -23,6 +23,9 @@ export interface Draft {
   others: ReviewEntry[];
   // Set once any intended-solution word is rejected; never cleared.
   solutionRejected: boolean;
+  // An unpleasant word the level now allows, if the list has grown since the
+  // draft was made (only ever set when reloading a draft from its URL).
+  unpleasant: string | null;
 }
 
 async function post<T>(endpoint: string, body: unknown = {}): Promise<T> {
@@ -36,22 +39,58 @@ async function post<T>(endpoint: string, body: unknown = {}): Promise<T> {
   return data as T;
 }
 
-interface GenerateResponse {
+interface DraftResponse {
   text: string;
-  solution: { word: string; blessed: boolean }[];
+  // YYYY-MM-DD: the day after the last official level.
+  date: string;
+  solution: { word: string; blessed: boolean; rejected: boolean }[];
   others: string[];
+  // Set by analyze if the unpleasant-word list now catches this level.
+  unpleasant?: string | null;
 }
 
-export async function generateDraft(date: Date): Promise<Draft> {
-  const res = await post<GenerateResponse>('generate');
+function toDraft(res: DraftResponse): Draft {
+  const solution: ReviewEntry[] = res.solution.map(({ word, blessed, rejected }) => ({
+    word,
+    status: rejected ? 'rejected' : blessed ? 'blessed' : 'pending',
+  }));
   return {
     parsed: { ...parseLevel(res.text), draft: true },
-    date,
+    date: new Date(`${res.date}T12:00:00`),
     text: res.text,
-    solution: res.solution.map(({ word, blessed }) => ({ word, status: blessed ? 'blessed' : 'pending' })),
+    solution,
     others: res.others.map(word => ({ word, status: 'pending' })),
-    solutionRejected: false,
+    solutionRejected: solution.some(e => e.status === 'rejected'),
+    unpleasant: res.unpleasant ?? null,
   };
+}
+
+export async function generateDraft(): Promise<Draft> {
+  return toDraft(await post<DraftResponse>('generate'));
+}
+
+// Rebuild a draft from what its URL carries (see draftUrlParams).
+export async function loadDraft(text: string, solution: string[]): Promise<Draft> {
+  return toDraft(await post<DraftResponse>('analyze', { text, solution }));
+}
+
+// A draft's URL carries just enough to rebuild it: the level, with rows
+// joined by "-" and blanks as ".", and the solution words in play order,
+// also joined by "-". (Both survive URL encoding untouched.)
+// Everything else (the date, the word review) is recomputed by the server.
+export function draftUrlParams(d: Draft): [string, string][] {
+  return [
+    ['draft', d.text.split('\n').map(row => row.replace(/ /g, '.')).join('-')],
+    ['solution', d.solution.map(e => e.word).join('-')],
+  ];
+}
+
+// The inverse of draftUrlParams, or null if `params` holds no valid draft.
+export function draftFromUrlParams(params: URLSearchParams): { text: string; solution: string[] } | null {
+  const level = params.get('draft');
+  const solution = params.get('solution');
+  if (!level || !solution || !/^[a-z.-]+$/.test(level) || !/^[a-z-]+$/.test(solution)) return null;
+  return { text: level.split('-').map(row => row.replace(/\./g, ' ')).join('\n'), solution: solution.split('-') };
 }
 
 export const blessWord = (word: string) => post('bless', { word });
