@@ -74,23 +74,30 @@ export async function loadDraft(text: string, solution: string[]): Promise<Draft
   return toDraft(await post<DraftResponse>('analyze', { text, solution }));
 }
 
-// A draft's URL carries just enough to rebuild it: the level, with rows
-// joined by "-" and blanks as ".", and the solution words in play order,
-// also joined by "-". (Both survive URL encoding untouched.)
-// Everything else (the date, the word review) is recomputed by the server.
+// A draft's URL carries just enough to rebuild it: the level and the
+// solution words in play order. Everything else (the date, the word review)
+// is recomputed by the server. It's all packed into one base64url value so
+// the solution can't be read off the address bar at a glance; that's
+// obscurity only, not secrecy.
 export function draftUrlParams(d: Draft): [string, string][] {
-  return [
-    ['draft', d.text.split('\n').map(row => row.replace(/ /g, '.')).join('-')],
-    ['solution', d.solution.map(e => e.word).join('-')],
-  ];
+  const payload = `${d.text}\n|${d.solution.map(e => e.word).join(' ')}`;
+  const base64 = btoa(payload).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return [['draft', base64]];
 }
 
 // The inverse of draftUrlParams, or null if `params` holds no valid draft.
 export function draftFromUrlParams(params: URLSearchParams): { text: string; solution: string[] } | null {
-  const level = params.get('draft');
-  const solution = params.get('solution');
-  if (!level || !solution || !/^[a-z.-]+$/.test(level) || !/^[a-z-]+$/.test(solution)) return null;
-  return { text: level.split('-').map(row => row.replace(/\./g, ' ')).join('\n'), solution: solution.split('-') };
+  const encoded = params.get('draft');
+  if (!encoded || !/^[A-Za-z0-9_-]+$/.test(encoded)) return null;
+  let payload: string;
+  try {
+    payload = atob(encoded.replace(/-/g, '+').replace(/_/g, '/'));
+  } catch {
+    return null;
+  }
+  const match = /^([a-z \n]+)\n\|([a-z ]+)$/.exec(payload);
+  if (!match) return null;
+  return { text: match[1], solution: match[2].split(' ') };
 }
 
 export const blessWord = (word: string) => post('bless', { word });
