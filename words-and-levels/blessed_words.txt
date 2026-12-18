@@ -6952,6 +6952,7 @@ ranted
 ranter
 rants
 rap
+rapier
 raps
 rapt
 raptor
