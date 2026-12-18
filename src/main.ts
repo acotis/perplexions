@@ -658,6 +658,7 @@ const cardCloseTargets: [HTMLElement, HTMLElement][] = [
 for (const [card, overlay] of cardCloseTargets) {
   card.querySelector('.card-close')!.addEventListener('click', () => overlay.click());
 }
+document.getElementById('review-ok')!.addEventListener('click', () => reviewOverlay.click());
 
 function buildResultsString(): string {
   const date = currentLevelDate ?? new Date();

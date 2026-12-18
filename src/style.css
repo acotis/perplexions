@@ -711,6 +711,21 @@ a {
   border-bottom: none;
 }
 
+#review-ok {
+  align-self: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+  padding: 0.6em 1.4em;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--endbtn-border);
+  box-shadow: 0 2px 0 var(--endbtn-shadow);
+  background: var(--endbtn-bg);
+  color: var(--endbtn-text);
+}
+
+#review-ok:hover { filter: brightness(0.9125); }
+
 #review-overlay {
   position: fixed;
   inset: 0;
