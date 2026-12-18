@@ -171,6 +171,7 @@ ailed
 ailing
 ails
 aim
+aimed
 aims
 aint
 air
@@ -191,6 +192,7 @@ akin
 alarm
 alas
 alb
+albeit
 albino
 albs
 alder
@@ -2216,6 +2218,7 @@ dates
 daub
 daubed
 dauber
+daunt
 dawn
 dawns
 day
@@ -2812,6 +2815,7 @@ ekes
 eland
 elate
 elated
+elation
 elbow
 elbows
 eld
@@ -2842,6 +2846,7 @@ elude
 eluded
 elves
 em
+email
 embargo
 ember
 embers
@@ -3114,6 +3119,7 @@ fears
 feast
 feat
 feats
+feature
 fecal
 feces
 fed
@@ -4435,10 +4441,12 @@ insets
 inshore
 insist
 insists
+insole
 insomnia
 instar
 instate
 instead
+instep
 instil
 insula
 insular
@@ -4491,6 +4499,8 @@ ism
 isms
 isnt
 isobar
+isolate
+isolation
 isomer
 isomers
 issue
@@ -4509,6 +4519,7 @@ iterates
 its
 ive
 ivies
+jeep
 jeer
 jeers
 jell
@@ -4521,7 +4532,9 @@ jets
 jib
 jibe
 job
+joist
 josh
+jostle
 juice
 juicy
 juke
@@ -4858,6 +4871,7 @@ lepers
 leprosy
 lept
 lepta
+lesion
 less
 lessen
 lesser
@@ -5312,6 +5326,7 @@ maul
 mauler
 mauls
 maw
+maws
 max
 maxed
 maxi
@@ -6018,6 +6033,8 @@ opted
 optic
 optics
 optima
+option
+options
 opts
 opus
 or
@@ -6352,6 +6369,7 @@ pertain
 peruse
 perv
 pervs
+peseta
 peso
 pesos
 pest
@@ -6361,6 +6379,7 @@ pestles
 pesto
 pests
 pet
+petal
 petard
 peter
 petrel
@@ -6572,6 +6591,7 @@ poi
 point
 points
 poise
+poison
 poky
 polar
 pole
@@ -6641,6 +6661,7 @@ post
 postal
 posted
 poster
+postie
 posting
 posts
 posture
@@ -6652,6 +6673,8 @@ potent
 potential
 potentially
 potently
+potion
+potions
 pots
 pouch
 pouf
@@ -7971,6 +7994,7 @@ sense
 sensing
 sent
 sentry
+sepal
 septa
 septet
 septic
@@ -8989,12 +9013,16 @@ swab
 swabs
 swag
 swain
+swam
+swami
 swan
 swank
 swans
 swap
 sward
 swards
+swarm
+swarmed
 swat
 swath
 swats
@@ -9470,6 +9498,7 @@ tingles
 tings
 tinny
 tins
+tinsel
 tint
 tinted
 tints
@@ -9500,11 +9529,13 @@ titter
 to
 toad
 toads
+toady
 toast
 toasted
 toaster
 toasts
 tocsin
+today
 toe
 toed
 toerag
@@ -9940,8 +9971,10 @@ unsent
 unset
 unspent
 unsure
+untamed
 untested
 untie
+untied
 unties
 until
 unto
@@ -10124,6 +10157,8 @@ wades
 wadi
 wadis
 wads
+wafer
+wafers
 waffle
 waffler
 waffles
@@ -10188,6 +10223,7 @@ wards
 ware
 wares
 warm
+warmed
 warn
 warned
 warns
@@ -10253,6 +10289,7 @@ weepy
 weer
 wees
 weevil
+weft
 weigh
 weighed
 weir
