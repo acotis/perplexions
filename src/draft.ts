@@ -123,13 +123,18 @@ export function renderReviewList(
   for (const entry of entries) {
     const li = document.createElement('li');
     li.className = entry.status;
-    const word = document.createElement('span');
+    // The word links to its Wiktionary entry, to help judge whether it's real.
+    const word = document.createElement('a');
     word.className = 'review-word';
     word.textContent = entry.word;
+    word.href = `https://en.wiktionary.org/wiki/${encodeURIComponent(entry.word)}#English`;
+    word.target = '_blank';
+    word.rel = 'noopener noreferrer';
     li.appendChild(word);
     if (entry.status === 'pending') {
-      for (const [label, status] of [['Bless', 'blessed'], ['Reject', 'rejected']] as const) {
+      for (const [label, status, className] of [['Bless', 'blessed', 'review-bless'], ['Reject', 'rejected', 'review-reject']] as const) {
         const btn = document.createElement('button');
+        btn.className = className;
         btn.textContent = label;
         btn.addEventListener('click', () => onDecide(entry, status));
         li.appendChild(btn);

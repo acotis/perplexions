@@ -42,6 +42,10 @@
   --hardtag: rgba(139,0,0,0.55);
   --link: #1a55c0;
   --draft: #cc0000;
+  --bless-bg: #d6efda;
+  --bless-text: #1d6a2c;
+  --reject-bg: #f7d8d8;
+  --reject-text: #a11f1f;
 }
 
 [data-theme="dark"] {
@@ -71,6 +75,10 @@
   --hardtag: rgba(255,120,120,0.7);
   --link: #6fa8ff;
   --draft: #ff6b6b;
+  --bless-bg: #27432d;
+  --bless-text: #a3e2af;
+  --reject-bg: #4b2628;
+  --reject-text: #ffa3a3;
 }
 
 body {
@@ -586,9 +594,12 @@ a {
   z-index: 11;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  /* Space above and below the title, tuned by eye. */
+  --review-title-space-above: 1.25rem;
+  --review-title-space-below: 1.5rem;
+  gap: var(--review-title-space-below);
   font-family: sans-serif;
-  padding: 2rem 2rem 1.5rem;
+  padding: var(--review-title-space-above) 2rem 1.5rem;
 }
 
 #review-card[hidden] { display: none; }
@@ -662,6 +673,16 @@ a {
   cursor: pointer;
 }
 
+.review-list button.review-bless {
+  background: var(--bless-bg);
+  color: var(--bless-text);
+}
+
+.review-list button.review-reject {
+  background: var(--reject-bg);
+  color: var(--reject-text);
+}
+
 .review-list button:hover { filter: brightness(0.9125); }
 
 .review-list .review-status {
@@ -671,6 +692,13 @@ a {
   letter-spacing: 0.06em;
   color: var(--hash-label);
 }
+
+.review-list a.review-word {
+  color: inherit;
+  text-decoration: none;
+}
+
+.review-list a.review-word:hover { text-decoration: underline; }
 
 .review-list li.rejected .review-word {
   text-decoration: line-through;
