@@ -563,11 +563,18 @@ a {
 #end-card #confirm-draft:hover { filter: brightness(0.9125); }
 #end-card #confirm-draft:disabled { opacity: 0.6; cursor: default; }
 
-#review-btn {
+#draft-tools {
   position: fixed;
   bottom: 1rem;
   left: 1rem;
   z-index: 10;
+  display: flex;
+  gap: 0.5rem;
+}
+
+#draft-tools[hidden] { display: none; }
+
+#draft-tools button {
   font-family: sans-serif;
   font-size: 0.9rem;
   padding: 0.5em 1.1em;
@@ -579,7 +586,6 @@ a {
   cursor: pointer;
 }
 
-#review-btn[hidden] { display: none; }
 
 #review-card {
   position: fixed;
@@ -725,6 +731,75 @@ a {
 }
 
 #review-ok:hover { filter: brightness(0.9125); }
+
+#add-word-card {
+  position: fixed;
+  left: 50%;
+  top: 40vh;
+  transform: translate(-50%, -40%);
+  width: min(400px, 85vw);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 4px 24px var(--surface-shadow);
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-family: sans-serif;
+  padding: 1.5rem 2rem 1.75rem;
+}
+
+#add-word-card[hidden] { display: none; }
+
+#add-word-card h1 { margin-bottom: 0.25rem; }
+
+#add-word-card p {
+  font-size: 0.85rem;
+  color: var(--hash-label);
+}
+
+#add-word-input {
+  width: 100%;
+  font-family: monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.4em 0.6em;
+  border-radius: 6px;
+  border: 1px solid var(--endbtn-border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+#add-word-submit {
+  font-size: 1rem;
+  padding: 0.6em 1.4em;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--endbtn-border);
+  box-shadow: 0 2px 0 var(--endbtn-shadow);
+  background: var(--endbtn-bg);
+  color: var(--endbtn-text);
+}
+
+#add-word-submit:hover { filter: brightness(0.9125); }
+
+#add-word-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--overlay);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#add-word-overlay.overlay-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
 
 #review-overlay {
   position: fixed;

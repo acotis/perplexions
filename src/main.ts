@@ -9,7 +9,7 @@ import { setupHowtoTutorial } from './tutorial';
 import { hashString } from './hash';
 import { importTransfer, STORAGE_PREFIX, SETTINGS_PREFIX } from './transfer';
 import { SPLASH_DURATION_MS, splashMaxRadius, splashRadius } from './splash';
-import { generateDraft, loadDraft, draftUrlParams, draftFromUrlParams, blessWord, rejectWord, confirmDraft, renderReviewList } from './draft';
+import { generateDraft, loadDraft, reanalyzeDraft, draftUrlParams, draftFromUrlParams, blessWord, rejectWord, addWord, confirmDraft, renderReviewList } from './draft';
 import type { Draft, ReviewEntry } from './draft';
 
 // Absorb any localStorage handed over from the old fire.casa origin (see
@@ -527,7 +527,14 @@ howtoOverlay.addEventListener('click', () => {
 
 // --- level drafting (dev only) ---
 
+const draftTools = document.getElementById('draft-tools')!;
 const reviewBtn = document.getElementById('review-btn') as HTMLButtonElement;
+const addWordBtn = document.getElementById('add-word-btn') as HTMLButtonElement;
+const addWordCard = document.getElementById('add-word-card') as HTMLFormElement;
+const addWordInput = document.getElementById('add-word-input') as HTMLInputElement;
+const addWordOverlay = document.createElement('div');
+addWordOverlay.id = 'add-word-overlay';
+document.body.appendChild(addWordOverlay);
 const reviewCard = document.getElementById('review-card')!;
 const reviewSolutionList = document.getElementById('review-solution')!;
 const reviewOthersList = document.getElementById('review-others')!;
@@ -580,6 +587,53 @@ reviewOverlay.addEventListener('click', () => {
 });
 
 reviewBtn.addEventListener('click', openReview);
+
+function openAddWord() {
+  addWordInput.value = '';
+  addWordCard.hidden = false;
+  showOverlay(addWordOverlay);
+  addWordInput.focus();
+}
+
+function closeAddWord() {
+  hideOverlay(addWordOverlay);
+  addWordCard.hidden = true;
+}
+
+addWordOverlay.addEventListener('click', closeAddWord);
+addWordBtn.addEventListener('click', openAddWord);
+
+// N opens the add-word dialog while the draft tools are showing.
+window.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() !== 'n' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (draftTools.hidden || anyCardOpen()) return;
+  // Keep the keystroke from also typing an "n" into the newly focused field.
+  e.preventDefault();
+  openAddWord();
+});
+
+// Adds the word to words.txt and blessed_words.txt, then re-analyzes the
+// draft: a bigger dictionary means more legal moves and so more reachable
+// board states, which can make an unpleasant word attemptable.
+addWordCard.addEventListener('submit', e => {
+  e.preventDefault();
+  const word = addWordInput.value.trim().toLowerCase();
+  if (!/^[a-z]+$/.test(word)) { showToast('Words are letters a–z only'); return; }
+  closeAddWord();
+  const owner = draft;
+  addWord(word).then(async ({ addedToWords, addedToBlessed }) => {
+    words.add(word);
+    if (!addedToWords && !addedToBlessed) { showToast(`"${word}" was already in words.txt and blessed`); return; }
+    showToast(addedToWords ? `Added "${word}"; re-analyzing the draft…` : `"${word}" was already in words.txt; blessed it`);
+    if (!addedToWords || !owner) return;
+    await reanalyzeDraft(owner);
+    if (owner === draft) renderReview();
+    redraw();
+    showToast(owner.unpleasant
+      ? `Warning: "${owner.unpleasant}" can now be attempted in this draft`
+      : 'Re-analysis done: the draft still passes');
+  }).catch(err => showToast(`Couldn't add "${word}": ${err.message}`));
+});
 
 // Takes over from the end card's reveal when a draft is cleared: the review
 // dialog comes first, then the end card once it's closed.
@@ -642,7 +696,7 @@ confirmDraftBtn.addEventListener('click', () => {
 // Escape dismisses whichever card is shown, as if its overlay were clicked.
 window.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  for (const overlay of [creditsOverlay, settingsOverlay, howtoOverlay, reviewOverlay, endCardOverlay]) {
+  for (const overlay of [creditsOverlay, settingsOverlay, howtoOverlay, addWordOverlay, reviewOverlay, endCardOverlay]) {
     if (isOverlayVisible(overlay)) { overlay.click(); break; }
   }
 });
@@ -654,6 +708,7 @@ const cardCloseTargets: [HTMLElement, HTMLElement][] = [
   [howtoCard, howtoOverlay],
   [endCard, endCardOverlay],
   [reviewCard, reviewOverlay],
+  [addWordCard, addWordOverlay],
 ];
 for (const [card, overlay] of cardCloseTargets) {
   card.querySelector('.card-close')!.addEventListener('click', () => overlay.click());
@@ -883,7 +938,7 @@ canvas.addEventListener('mousedown', e => {
 function anyCardOpen(): boolean {
   return isOverlayVisible(settingsOverlay) || isOverlayVisible(creditsOverlay) ||
          isOverlayVisible(howtoOverlay) || isOverlayVisible(endCardOverlay) ||
-         isOverlayVisible(reviewOverlay);
+         isOverlayVisible(reviewOverlay) || isOverlayVisible(addWordOverlay);
 }
 
 window.addEventListener('mousemove', e => {
@@ -1225,6 +1280,7 @@ let dateStr = '';
 let isDraft = false;
 
 const SOLUTION_REJECTED_WARNING = '⚠ An intended-solution word was rejected';
+const UNPLEASANT_WARNING = '⚠ An unpleasant word can now be attempted';
 
 function drawDateLabel() {
   if (!dateStr) return;
@@ -1237,9 +1293,13 @@ function drawDateLabel() {
   ctx.fillStyle = isDraft ? palette.draft : palette.dateLabel;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  // Drafts never record clears; their sub-label is the rejected-solution
-  // warning, once it applies.
-  const subLabel = isDraft ? (draft?.solutionRejected ? SOLUTION_REJECTED_WARNING : '') : clearedOnStr;
+  // Drafts never record clears; their sub-label carries any warnings that
+  // apply instead.
+  const draftWarnings = [
+    draft?.unpleasant ? UNPLEASANT_WARNING : '',
+    draft?.solutionRejected ? SOLUTION_REJECTED_WARNING : '',
+  ].filter(w => w);
+  const subLabel = isDraft ? draftWarnings.join('  ·  ') : clearedOnStr;
   const dateOffset = subLabel ? fontSize * 1.136025 / 2 : 0;
   const dateY = centerY - dateOffset;
   ctx.fillText(label, canvasW / 2, dateY);
@@ -1304,9 +1364,10 @@ function startLevel(parsed: ParsedLevel, date: Date, forceHardMode?: boolean) {
   hardMode = forceHardMode ?? hardModeCheckbox.checked;
   const { tiles: loadedTiles, numCols, numRows } = parsed;
   isDraft = parsed.draft ?? false;
-  reviewBtn.hidden = !isDraft;
+  draftTools.hidden = !isDraft;
   confirmDraftBtn.hidden = !isDraft;
   if (!reviewCard.hidden) closeReview();
+  if (!addWordCard.hidden) closeAddWord();
   const month = date.toLocaleString('en-US', { month: 'short' });
   dateStr = `Perplexions — ${date.getFullYear()} ${month} ${date.getDate()}`;
   levelNumCols = numCols;

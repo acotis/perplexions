@@ -68,7 +68,10 @@
       <button id="confirm-draft" hidden>Confirm &amp; make official</button>
     </div>
     <!-- Dev-only level-drafting tools (see devtools/devPlugin.ts). -->
-    <button id="review-btn" hidden>Review words</button>
+    <div id="draft-tools" hidden>
+      <button id="review-btn">Review words</button>
+      <button id="add-word-btn">Add word</button>
+    </div>
     <div id="review-card" hidden>
       <button class="card-close" aria-label="Close">×</button>
       <h1>Word review</h1>
@@ -84,6 +87,13 @@
       </div>
       <button id="review-ok">Okay</button>
     </div>
+    <form id="add-word-card" hidden>
+      <button type="button" class="card-close" aria-label="Close">×</button>
+      <h1>Add word</h1>
+      <p>Adds the word to words.txt and blesses it.</p>
+      <input id="add-word-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <button id="add-word-submit" type="submit">Add word</button>
+    </form>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -73,6 +73,17 @@ function readUnpleasant(file: string): string[] {
     .map(w => Buffer.from(w.trim(), 'base64').toString('utf8').trim().toLowerCase());
 }
 
+// Insert `word` into a sorted one-word-per-line file. Returns false if it was
+// already there.
+function addToWordFile(file: string, word: string): boolean {
+  const existing = lines(readFileSync(file, 'utf8')).map(w => w.trim());
+  if (existing.includes(word)) return false;
+  existing.push(word);
+  existing.sort();
+  writeTracked(file, existing.join('\n') + '\n');
+  return true;
+}
+
 export function levelDrafting(rootDir: string): Plugin {
   const dir = join(rootDir, 'words-and-levels');
   const wordsFile = join(dir, 'words.txt');
@@ -135,20 +146,25 @@ export function levelDrafting(rootDir: string): Plugin {
       console.log(`[draft] re-analyzed in ${Date.now() - started} ms`);
       return {
         ...describe(text, solution, analysis.legalWords, dictionary),
-        // Only possible if unpleasant_words.txt gained a word since.
+        // Only possible if unpleasant_words.txt or words.txt gained a word
+        // since the draft was generated.
         unpleasant: analysis.unpleasant,
       };
     },
 
     bless({ word }) {
       if (typeof word !== 'string' || !word) throw new Error('missing word');
-      const existing = lines(readFileSync(blessedFile, 'utf8'));
-      if (!existing.includes(word)) {
-        existing.push(word);
-        existing.sort();
-        writeTracked(blessedFile, existing.join('\n') + '\n');
-      }
+      addToWordFile(blessedFile, word);
       return {};
+    },
+
+    // A new word goes into the dictionary already blessed.
+    add({ word }) {
+      if (typeof word !== 'string' || !/^[a-z]+$/.test(word)) throw new Error('words are letters a–z only');
+      const addedToWords = addToWordFile(wordsFile, word);
+      if (addedToWords) copyFileSync(wordsFile, join(rootDir, 'public', 'words.txt'));
+      const addedToBlessed = addToWordFile(blessedFile, word);
+      return { addedToWords, addedToBlessed };
     },
 
     reject({ word }) {
