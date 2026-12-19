@@ -315,6 +315,8 @@ angst
 ani
 animal
 animals
+animate
+animated
 anime
 animist
 anion
@@ -1267,6 +1269,8 @@ bums
 bun
 bung
 bunged
+bunk
+bunks
 buns
 bunt
 buoy
@@ -1275,6 +1279,7 @@ burden
 burdens
 burg
 burger
+burgh
 burglar
 burglary
 burgled
@@ -2320,6 +2325,7 @@ delve
 delver
 demand
 demean
+demerit
 demister
 demo
 demon
@@ -2582,6 +2588,7 @@ double
 doublet
 doubt
 doubts
+dough
 dour
 douse
 dove
@@ -2647,6 +2654,7 @@ drop
 dropout
 drops
 dross
+drought
 drove
 drover
 drown
@@ -2774,6 +2782,7 @@ ebb
 ebbs
 ebony
 echo
+echoes
 echos
 ecru
 eddies
@@ -3072,6 +3081,8 @@ fairest
 fairing
 fairs
 fairy
+faith
+faiths
 fall
 fallacy
 falls
@@ -3151,6 +3162,7 @@ felons
 felt
 felted
 felting
+felts
 fem
 femur
 fen
@@ -3188,6 +3200,7 @@ fevered
 few
 fewer
 fewest
+feys
 fiasco
 fiat
 fib
@@ -3206,12 +3219,14 @@ fiery
 fiesta
 fife
 fifes
+fifth
 fig
 fight
 figs
 filch
 file
 filer
+filers
 files
 filial
 filing
@@ -3221,6 +3236,7 @@ film
 filo
 filter
 filters
+filth
 fin
 find
 finds
@@ -3311,6 +3327,7 @@ float
 floc
 flocs
 floe
+floes
 floor
 floors
 flop
@@ -3445,6 +3462,7 @@ friars
 fried
 frier
 friers
+fries
 frig
 frigate
 frigates
@@ -3481,6 +3499,7 @@ furry
 furs
 fury
 fuse
+fusee
 fuses
 fusion
 fuss
@@ -3959,6 +3978,7 @@ hah
 haha
 hail
 hailed
+hails
 hair
 hairs
 hake
@@ -4113,6 +4133,7 @@ heel
 heels
 heft
 hefted
+hefty
 heh
 hehe
 heir
@@ -4168,6 +4189,8 @@ hide
 hie
 high
 hike
+hill
+hills
 hilt
 him
 hind
@@ -4302,6 +4325,7 @@ hulled
 hulls
 hum
 humor
+humored
 hung
 hunk
 hunt
@@ -4543,6 +4567,8 @@ jib
 jibe
 jilt
 job
+john
+johns
 joist
 josh
 jostle
@@ -4552,6 +4578,7 @@ juke
 jump
 jumped
 jumps
+jun
 jut
 jute
 kale
@@ -4852,6 +4879,7 @@ leers
 leery
 lees
 left
+lefts
 lefty
 leg
 legacy
@@ -4931,7 +4959,10 @@ liens
 lies
 lieu
 life
+lifer
+lifers
 lift
+lifts
 light
 like
 liked
@@ -5137,7 +5168,9 @@ low
 lower
 lowers
 lowest
+lowly
 lows
+lox
 luau
 luaus
 lube
@@ -5294,6 +5327,7 @@ marry
 mars
 marsh
 mart
+martin
 marts
 mas
 mascot
@@ -5472,6 +5506,7 @@ mils
 milt
 mime
 mimes
+minaret
 mind
 minder
 minds
@@ -5566,6 +5601,7 @@ moneys
 monger
 monist
 monk
+monks
 mono
 monsoon
 monster
@@ -5578,6 +5614,7 @@ moon
 moonless
 moons
 moor
+moored
 mooring
 moors
 moos
@@ -5630,6 +5667,7 @@ moves
 movie
 movies
 mow
+mower
 mowing
 mown
 mows
@@ -6088,6 +6126,7 @@ others
 otter
 otters
 ouch
+ought
 ounce
 ounces
 our
@@ -6896,6 +6935,9 @@ quack
 quacks
 quart
 quartet
+queen
+queens
+quest
 quick
 quiet
 quilt
@@ -7161,6 +7203,7 @@ ref
 reface
 refer
 referred
+refile
 refill
 refine
 refiner
@@ -7202,6 +7245,10 @@ relent
 relents
 relic
 relics
+relief
+reliefs
+relies
+relist
 relit
 reload
 reloads
@@ -7336,6 +7383,8 @@ retort
 retorted
 retorts
 retrace
+retrain
+retried
 retries
 retro
 retros
@@ -7367,6 +7416,7 @@ rewind
 rewinds
 rewire
 reword
+reworded
 rewrote
 rhea
 rheostat
@@ -7590,6 +7640,7 @@ rotten
 rotter
 rotund
 rouge
+rough
 roulette
 round
 rouse
@@ -7644,6 +7695,7 @@ rulers
 rules
 rum
 rumor
+rumored
 rumors
 rums
 run
@@ -8024,6 +8076,7 @@ sere
 serene
 serenity
 serf
+serfs
 serge
 serial
 serials
@@ -8074,6 +8127,7 @@ shack
 shad
 shade
 shads
+shaft
 shag
 shags
 shah
@@ -8118,6 +8172,7 @@ shewn
 shied
 shier
 shies
+shill
 shim
 shin
 shine
@@ -8380,6 +8435,7 @@ slow
 slowed
 slower
 slowest
+slowly
 slows
 sludge
 slug
@@ -8493,6 +8549,7 @@ soft
 soften
 softer
 softie
+softy
 soil
 soiling
 soils
@@ -8545,6 +8602,7 @@ soprano
 sops
 sorbet
 sore
+sorely
 sorer
 sores
 sorrel
@@ -9456,6 +9514,7 @@ thrust
 thud
 thug
 thugs
+thumb
 thunder
 thus
 thyme
@@ -9488,6 +9547,8 @@ tiff
 tiffs
 tiger
 tigers
+tight
+tighter
 tigress
 tike
 tikes
@@ -9500,6 +9561,7 @@ tiler
 tiles
 tiling
 till
+tills
 tilt
 tilts
 time
@@ -9854,6 +9916,7 @@ tube
 tubed
 tuber
 tubes
+tubing
 tubs
 tuck
 tucker
@@ -9953,6 +10016,7 @@ um
 umber
 ump
 umps
+unarmed
 unaware
 unawares
 unbar
@@ -9975,6 +10039,7 @@ uni
 union
 unit
 unite
+united
 unites
 units
 unity
@@ -9983,8 +10048,10 @@ unlearn
 unlit
 unload
 unmet
+unnamed
 unplaced
 unplanned
+unrated
 unread
 unreal
 unrest
@@ -10476,6 +10543,7 @@ woken
 wolf
 wolfish
 wolfs
+womb
 won
 wonder
 wonk
@@ -10484,6 +10552,7 @@ wonted
 wonton
 woo
 wood
+wooded
 wooden
 wooed
 wooer
@@ -10495,6 +10564,7 @@ woolen
 woolies
 woos
 word
+worded
 words
 wore
 work
