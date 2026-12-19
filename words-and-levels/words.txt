@@ -19982,6 +19982,7 @@ fevers
 few
 fewer
 fewest
+fey
 feys
 fez
 fiasco
