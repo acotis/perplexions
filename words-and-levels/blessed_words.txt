@@ -9,6 +9,7 @@ abate
 abated
 abates
 abbey
+abbeys
 abbot
 abeam
 abed
@@ -225,10 +226,13 @@ allays
 allele
 alleles
 alley
+alleys
 allies
 allot
 allots
 allotted
+alloy
+alloys
 allure
 allures
 ally
@@ -450,6 +454,7 @@ art
 artery
 artless
 arts
+artsy
 arty
 arum
 as
@@ -1037,6 +1042,7 @@ blouse
 blow
 blown
 blows
+blub
 blue
 blued
 bluer
@@ -1278,11 +1284,15 @@ bugle
 bugler
 bugs
 built
+bulb
+bulbs
 bulge
 bulk
 bulking
 bulks
 bull
+bullet
+bullets
 bulling
 bulls
 bully
@@ -3550,6 +3560,7 @@ fusses
 fussy
 fusty
 gab
+gabble
 gable
 gabled
 gables
@@ -3584,7 +3595,9 @@ gallant
 gallants
 galleon
 galleons
+gallery
 galley
+galleys
 gallon
 gallons
 galls
@@ -3989,6 +4002,8 @@ guinea
 guineas
 guise
 gull
+gullet
+gulley
 gulls
 gulp
 gulps
@@ -5234,6 +5249,8 @@ lows
 lox
 luau
 luaus
+lubber
+lubbers
 lube
 lubed
 lubes
@@ -6176,6 +6193,7 @@ orgies
 orgy
 oriel
 orient
+oriented
 ornate
 ornery
 orris
@@ -6226,6 +6244,7 @@ outta
 outwit
 ova
 oval
+ovals
 ovation
 oven
 ovens
@@ -6683,6 +6702,8 @@ plop
 plops
 plot
 plots
+ploy
+ploys
 plug
 plugs
 plum
@@ -6721,6 +6742,7 @@ poled
 poles
 polity
 poll
+pollen
 polling
 polls
 polo
@@ -7859,6 +7881,7 @@ salami
 sale
 saleable
 sales
+sally
 salon
 salons
 saloon
@@ -7881,6 +7904,7 @@ salve
 salver
 salves
 salvo
+salvos
 samba
 same
 samosa
@@ -7954,6 +7978,7 @@ saver
 savers
 saves
 savior
+savoy
 saw
 sawed
 sawn
@@ -9243,6 +9268,7 @@ swords
 swore
 sworn
 swung
+sylvan
 syn
 sync
 synod
@@ -9469,6 +9495,7 @@ teeth
 tel
 tell
 teller
+tellers
 tells
 telltale
 telly
