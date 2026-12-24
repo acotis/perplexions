@@ -3161,6 +3161,7 @@ farms
 faro
 farrow
 fart
+farts
 fast
 fat
 fatal
@@ -3480,6 +3481,7 @@ foster
 fosterer
 foul
 fouled
+founder
 four
 fours
 fourth
@@ -4681,6 +4683,7 @@ kept
 kern
 kernel
 ketch
+ketchup
 ketone
 kettle
 key
@@ -5714,6 +5717,7 @@ moron
 morose
 morrow
 mortar
+mortise
 mosaic
 mosey
 mosh
@@ -6785,6 +6789,7 @@ porno
 port
 portal
 ported
+porter
 portly
 ports
 pose
@@ -6920,6 +6925,10 @@ progress
 prole
 proles
 prom
+promise
+promo
+promote
+promoter
 prompt
 proms
 prone
@@ -8204,6 +8213,7 @@ serrated
 serve
 server
 serves
+servo
 sesame
 set
 sets
@@ -8727,6 +8737,7 @@ sorted
 sorter
 sorters
 sortie
+sorties
 sorts
 sos
 sot
@@ -9098,6 +9109,7 @@ strolled
 strolls
 strong
 strop
+stroppy
 struck
 strum
 strums
@@ -9995,6 +10007,7 @@ troops
 trope
 tropes
 tropic
+tropism
 trot
 trots
 troupe
@@ -10359,6 +10372,7 @@ vise
 vised
 vises
 vision
+visor
 vista
 vita
 vitae
@@ -10372,9 +10386,11 @@ vol
 vole
 volt
 vomit
+vomits
 vote
 voted
 voter
+voters
 votes
 vow
 vowing
